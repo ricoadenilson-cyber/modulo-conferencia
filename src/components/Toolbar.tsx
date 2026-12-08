@@ -1,12 +1,15 @@
-import { Check, Copy, Download, RotateCcw, Search, X } from 'lucide-react';
+import { ArrowUpDown, Check, Copy, Download, Plus, RotateCcw, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 interface ToolbarProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   onCopy: () => Promise<boolean>;
-  onDownload: () => Promise<void>;
+  onDownload: () => Promise<boolean>;
   onResetAll: () => void;
+  onOpenNewProduct: () => void;
+  isOrganizing: boolean;
+  onToggleOrganize: () => void;
 }
 
 export function Toolbar({
@@ -15,6 +18,9 @@ export function Toolbar({
   onCopy,
   onDownload,
   onResetAll,
+  onOpenNewProduct,
+  isOrganizing,
+  onToggleOrganize,
 }: ToolbarProps) {
   const [copied, setCopied] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
@@ -46,10 +52,12 @@ export function Toolbar({
     if (isDownloading) return;
     setIsDownloading(true);
     try {
-      await onDownload();
-      setDownloaded(true);
-      if (downloadTimerRef.current) window.clearTimeout(downloadTimerRef.current);
-      downloadTimerRef.current = window.setTimeout(() => setDownloaded(false), 2000);
+      const ok = await onDownload();
+      if (ok) {
+        setDownloaded(true);
+        if (downloadTimerRef.current) window.clearTimeout(downloadTimerRef.current);
+        downloadTimerRef.current = window.setTimeout(() => setDownloaded(false), 2000);
+      }
     } finally {
       setIsDownloading(false);
     }
@@ -69,7 +77,7 @@ export function Toolbar({
   };
 
   return (
-    <section aria-label="Barra de ferramentas" className="space-y-2.5">
+    <section aria-label="Barra de ferramentas" className="space-y-2">
       <div className="relative">
         <Search
           size={18}
@@ -144,6 +152,39 @@ export function Toolbar({
         >
           <RotateCcw size={15} className="shrink-0" />
           <span>{confirmReset ? 'Confirmar?' : 'Zerar'}</span>
+        </button>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={onOpenNewProduct}
+          className="min-h-[40px] px-2.5 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#192238] text-[#14213D] dark:text-[#E8EDF8] text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform whitespace-nowrap"
+        >
+          <Plus size={15} className="shrink-0" />
+          <span>Novo produto</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onToggleOrganize}
+          className={`min-h-[40px] px-2.5 rounded-[10px] border text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-colors whitespace-nowrap ${
+            isOrganizing
+              ? 'bg-[#1E8E4E] text-white border-[#1E8E4E]'
+              : 'bg-white dark:bg-[#192238] text-[#14213D] dark:text-[#E8EDF8] border-[#DDE3EE] dark:border-[#2A3654]'
+          }`}
+        >
+          {isOrganizing ? (
+            <>
+              <Check size={15} className="shrink-0" />
+              <span>Concluir</span>
+            </>
+          ) : (
+            <>
+              <ArrowUpDown size={15} className="shrink-0" />
+              <span>Organizar</span>
+            </>
+          )}
         </button>
       </div>
     </section>

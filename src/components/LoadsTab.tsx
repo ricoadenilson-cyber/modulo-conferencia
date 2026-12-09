@@ -1,3 +1,18 @@
+import {
+  Bookmark,
+  Calculator,
+  Check,
+  ChevronDown,
+  Copy,
+  History,
+  Layers,
+  Plus,
+  RotateCcw,
+  Scale,
+  Share2,
+  Trash2,
+  Truck,
+} from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   AutoLoadBase,
@@ -181,7 +196,7 @@ function LoadSummaryView({
 }) {
   if (result.fardos === 0) {
     return (
-      <div className="text-[12px] text-[#52607A] dark:text-[#98A6C3] pt-2">
+      <div className="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 px-3 py-2.5 text-[12px] text-slate-500 dark:text-slate-400">
         {emptyMessage ?? 'Informe a quantidade de fardos para calcular.'}
       </div>
     );
@@ -212,67 +227,67 @@ function LoadSummaryView({
   );
 
   return (
-    <div className="space-y-2.5 pt-2">
+    <div className="space-y-2.5 pt-1">
       <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-[12px] bg-[#F3F5F9] dark:bg-[#0F1524] p-2.5 text-center">
-          <b className="block text-[24px] leading-tight text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+        <div className="rounded-xl bg-slate-100/90 dark:bg-slate-800/80 p-2.5 text-center">
+          <b className="block text-[22px] leading-tight text-slate-900 dark:text-slate-50 tabular-nums">
             {formatNumberBR(result.fardos)}
           </b>
-          <span className="text-[10px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+          <span className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Total de fardos
           </span>
         </div>
 
-        <div className="rounded-[12px] bg-[#F3F5F9] dark:bg-[#0F1524] p-2.5 text-center">
-          <b className="block text-[24px] leading-tight text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+        <div className="rounded-xl bg-slate-100/90 dark:bg-slate-800/80 p-2.5 text-center">
+          <b className="block text-[22px] leading-tight text-slate-900 dark:text-slate-50 tabular-nums">
             {formatNumberBR(result.completos)}
           </b>
-          <span className="text-[10px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+          <span className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Paletes completos
           </span>
         </div>
 
-        <div className="rounded-[12px] bg-[#F3F5F9] dark:bg-[#0F1524] p-2.5 text-center">
-          <b className="block text-[24px] leading-tight text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+        <div className="rounded-xl bg-slate-100/90 dark:bg-slate-800/80 p-2.5 text-center">
+          <b className="block text-[22px] leading-tight text-slate-900 dark:text-slate-50 tabular-nums">
             {formatNumberBR(result.restantes)}
           </b>
-          <span className="text-[10px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+          <span className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Fardos restantes
           </span>
         </div>
 
-        <div className="rounded-[12px] bg-[#2F6FED] text-white p-2.5 text-center">
-          <b className="block text-[24px] leading-tight tabular-nums">
+        <div className="rounded-xl bg-blue-700 text-white p-2.5 text-center shadow-xs">
+          <b className="block text-[22px] leading-tight tabular-nums">
             {formatNumberBR(result.necessarios)}
           </b>
-          <span className="text-[10px] font-bold uppercase text-[#DBE6FF]">
+          <span className="text-[10px] font-bold uppercase tracking-wide text-blue-100">
             Paletes necessários
           </span>
         </div>
       </div>
 
-      <div className="text-[12px] text-[#52607A] dark:text-[#98A6C3] tabular-nums">
+      <div className="text-[12px] text-slate-500 dark:text-slate-400 tabular-nums">
         Paletes equivalentes:{' '}
-        <strong className="text-[#14213D] dark:text-[#E8EDF8]">
+        <strong className="text-slate-900 dark:text-slate-50">
           {formatDecimalBR(result.equivalentes, 2)}
         </strong>
       </div>
 
       {result.incompletos > 0 && (
-        <div className="rounded-[10px] bg-[#FFF0CF] dark:bg-[#332710] text-[#8A5A00] dark:text-[#F5B942] px-2.5 py-2 text-[12px] font-semibold">
+        <div className="rounded-xl border border-amber-300/80 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 px-2.5 py-2 text-[12px] font-semibold">
           ⚠ {pluralize(result.incompletos, 'palete incompleto', 'paletes incompletos')} — ocupa
           {result.incompletos > 1 ? 'm' : ''}{' '}
           {pluralize(result.incompletos, 'espaço', 'espaços')} de carga
         </div>
       )}
 
-      <div className="text-[12px] text-[#52607A] dark:text-[#98A6C3] leading-relaxed space-y-0.5 tabular-nums">
+      <div className="text-[12px] text-slate-600 dark:text-slate-300 leading-relaxed space-y-0.5 tabular-nums">
         {result.rows
           .filter((r) => r.fardos > 0)
           .map((r, i) => (
             <div key={`${r.nome}-${i}`}>
               {r.nome}: {formatNumberBR(r.fardos)} fd ÷ {r.fardosPorPalete} ={' '}
-              <strong className="text-[#14213D] dark:text-[#E8EDF8]">
+              <strong className="text-slate-900 dark:text-slate-50">
                 {formatNumberBR(r.completos)}
               </strong>{' '}
               pal
@@ -280,7 +295,7 @@ function LoadSummaryView({
                 <>
                   {' '}
                   +{' '}
-                  <strong className="text-[#14213D] dark:text-[#E8EDF8]">
+                  <strong className="text-slate-900 dark:text-slate-50">
                     {r.restantes}
                   </strong>{' '}
                   fd (incompleto)
@@ -291,8 +306,8 @@ function LoadSummaryView({
           ))}
       </div>
 
-      <div className="space-y-1.5 pt-1">
-        <div className="text-[13px] font-semibold text-[#14213D] dark:text-[#E8EDF8]">
+      <div className="space-y-1.5 pt-1 border-t border-slate-100 dark:border-slate-800">
+        <div className="text-[13px] font-semibold text-slate-900 dark:text-slate-50">
           <b>{fl.carretas + fl.truks}</b> veículo(s):{' '}
           {pluralize(fl.carretas, 'carreta', 'carretas')} +{' '}
           {pluralize(fl.truks, 'TRUK', 'TRUKs')}
@@ -321,22 +336,31 @@ function LoadSummaryView({
           />
         ))}
 
-        <div className="text-[12px] text-[#52607A] dark:text-[#98A6C3] tabular-nums">
-          Capacidade: <strong className="text-[#14213D] dark:text-[#E8EDF8]">{formatNumberBR(fl.capacidadeTotal)}</strong> pal · Utilizada:{' '}
-          <strong className="text-[#14213D] dark:text-[#E8EDF8]">{formatNumberBR(fl.utilizada)}</strong> · Restante:{' '}
-          <strong className="text-[#14213D] dark:text-[#E8EDF8]">{formatNumberBR(fl.restante)}</strong>
+        <div className="text-[12px] text-slate-500 dark:text-slate-400 tabular-nums pt-0.5">
+          Capacidade:{' '}
+          <strong className="text-slate-900 dark:text-slate-50">
+            {formatNumberBR(fl.capacidadeTotal)}
+          </strong>{' '}
+          pal · Utilizada:{' '}
+          <strong className="text-slate-900 dark:text-slate-50">
+            {formatNumberBR(fl.utilizada)}
+          </strong>{' '}
+          · Restante:{' '}
+          <strong className="text-slate-900 dark:text-slate-50">
+            {formatNumberBR(fl.restante)}
+          </strong>
         </div>
 
         {fl.semVeiculo > 0 && (
-          <div className="rounded-[10px] bg-[#FBDCDC] dark:bg-[#3A1919] text-[#A02323] dark:text-[#F57C7C] px-2.5 py-2 text-[12px] font-semibold">
+          <div className="rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30 text-red-700 dark:text-red-400 px-2.5 py-2 text-[12px] font-semibold">
             ⛔ {formatNumberBR(fl.semVeiculo)} palete(s) ficaram SEM VEÍCULO (limite de frota)
           </div>
         )}
 
-        <div className="rounded-[10px] bg-[#F3F5F9] dark:bg-[#0F1524] p-2.5 text-[12px] text-[#52607A] dark:text-[#98A6C3] leading-relaxed tabular-nums">
+        <div className="rounded-xl bg-slate-100/90 dark:bg-slate-800/70 p-2.5 text-[12px] text-slate-600 dark:text-slate-300 leading-relaxed tabular-nums">
           <div>
             Carreta 26 + TRUK {cfg.trukPaletes}:{' '}
-            <strong className="text-[#14213D] dark:text-[#E8EDF8]">
+            <strong className="text-slate-900 dark:text-slate-50">
               {cmp26.carretas + cmp26.truks}
             </strong>{' '}
             veíc. ({cmp26.carretas} carr. + {cmp26.truks} TRUK)
@@ -344,7 +368,7 @@ function LoadSummaryView({
           </div>
           <div>
             Carreta 27 + TRUK {cfg.trukPaletes}:{' '}
-            <strong className="text-[#14213D] dark:text-[#E8EDF8]">
+            <strong className="text-slate-900 dark:text-slate-50">
               {cmp27.carretas + cmp27.truks}
             </strong>{' '}
             veíc. ({cmp27.carretas} carr. + {cmp27.truks} TRUK)
@@ -359,16 +383,16 @@ function LoadSummaryView({
 function VehicleBar({ label, load, cap }: { label: string; load: number; cap: number }) {
   const pct = cap > 0 ? Math.round((load / cap) * 100) : 0;
   return (
-    <div className="py-1.5 border-b border-dashed border-[#DDE3EE] dark:border-[#2A3654] text-[12.5px] space-y-1">
+    <div className="py-1.5 border-b border-dashed border-slate-200 dark:border-slate-800 text-[12.5px] space-y-1">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[#14213D] dark:text-[#E8EDF8]">{label}</span>
-        <b className="tabular-nums text-[#14213D] dark:text-[#E8EDF8]">
+        <span className="text-slate-700 dark:text-slate-200 font-medium">{label}</span>
+        <b className="tabular-nums text-slate-900 dark:text-slate-50">
           {formatNumberBR(load)}/{formatNumberBR(cap)} pal · {pct}%
         </b>
       </div>
-      <div className="h-[7px] rounded-full bg-[#F3F5F9] dark:bg-[#0F1524] overflow-hidden">
+      <div className="h-[7px] rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
         <div
-          className="h-full bg-[#2F6FED] rounded-full"
+          className="h-full bg-blue-600 rounded-full transition-all"
           style={{ width: `${Math.min(100, pct)}%` }}
         />
       </div>
@@ -440,7 +464,7 @@ export function LoadsTab({
         } else if (loadsConfig.base === 'cnt') {
           qty = t.estoqueFisicoTotalFardos;
         } else {
-          qty = Math.max(0, t.estoqueSapFardos - t.avariasFardos);
+          qty = t.estoqueSapFardos;
         }
         return {
           nome: `${p.codigo} ${p.descricao}`,
@@ -517,7 +541,7 @@ export function LoadsTab({
       sapTotal += t.estoqueSapFardos;
       fisicoTotal += t.estoqueFisicoTotalFardos;
       avariaTotal += t.avariasFardos;
-      if (t.estoqueSapFardos > 0 || t.fisicoComAvariasFardos !== 0) {
+      if (t.estoqueSapFardos > 0 || t.estoqueFisicoTotalFardos !== 0) {
         difTotal += t.diferencaFisicoSap;
       }
       faltaFardosTotal += t.faltaSapFardos;
@@ -634,7 +658,7 @@ export function LoadsTab({
                 : value.fardosPorPalete || 108,
             });
           }}
-          className="w-full h-[44px] px-2.5 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[14px] text-[#14213D] dark:text-[#E8EDF8]"
+          className="w-full h-[44px] px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[14px] font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
         >
           {products.map((p) => (
             <option key={p.codigo} value={p.codigo}>
@@ -645,13 +669,13 @@ export function LoadsTab({
         </select>
 
         {selectedProd ? (
-          <div className="text-[12px] text-[#52607A] dark:text-[#98A6C3] text-center">
-            <strong className="text-[#14213D] dark:text-[#E8EDF8]">{effectiveFpp}</strong>{' '}
+          <div className="text-[12px] text-slate-500 dark:text-slate-400 text-center">
+            <strong className="text-slate-900 dark:text-slate-50">{effectiveFpp}</strong>{' '}
             fardos por palete
           </div>
         ) : (
           <label className="block space-y-1">
-            <span className="text-[10px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+            <span className="text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Fardos por palete
             </span>
             <input
@@ -665,7 +689,7 @@ export function LoadsTab({
                   fardosPorPalete: Number.parseInt(sanitizeIntegerInput(e.target.value), 10) || 0,
                 })
               }
-              className="w-full h-[42px] rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#0F1524] text-[16px] text-center font-semibold tabular-nums"
+              className="w-full h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 text-[16px] text-center font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600"
             />
           </label>
         )}
@@ -674,27 +698,39 @@ export function LoadsTab({
   };
 
   const renderActions = (section: 'auto' | 'carga' | 'dif' | 'cmp', allowClear = true) => (
-    <div className="flex flex-wrap gap-1.5 pt-2.5">
+    <div className="flex flex-wrap gap-1.5 pt-2">
       <button
         type="button"
         onClick={() => handleActionCopy(section)}
-        className="flex-1 min-w-[22%] min-h-[40px] px-2 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] text-[13px] font-semibold"
+        className="flex-1 min-w-[22%] min-h-[40px] px-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[13px] font-semibold flex items-center justify-center gap-1 active:scale-[0.98] transition-all"
       >
-        {flashKey === `copy-${section}` ? flashLabel : 'Copiar'}
+        {flashKey === `copy-${section}` ? (
+          <>
+            <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span className="text-emerald-700 dark:text-emerald-400">{flashLabel}</span>
+          </>
+        ) : (
+          <>
+            <Copy size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
+            <span>Copiar</span>
+          </>
+        )}
       </button>
       <button
         type="button"
         onClick={() => handleActionWhatsApp(section)}
-        className="flex-1 min-w-[22%] min-h-[40px] px-2 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] text-[13px] font-semibold"
+        className="flex-1 min-w-[22%] min-h-[40px] px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-semibold flex items-center justify-center gap-1 active:scale-[0.98] transition-all shadow-xs"
       >
-        WhatsApp
+        <Share2 size={14} className="shrink-0" />
+        <span>WhatsApp</span>
       </button>
       <button
         type="button"
         onClick={() => handleActionSave(section)}
-        className="flex-1 min-w-[22%] min-h-[40px] px-2 rounded-[10px] bg-[#2F6FED] text-white text-[13px] font-semibold"
+        className="flex-1 min-w-[22%] min-h-[40px] px-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-[13px] font-semibold flex items-center justify-center gap-1 active:scale-[0.98] transition-all shadow-xs"
       >
-        {flashKey === `save-${section}` ? flashLabel : 'Salvar'}
+        <Bookmark size={14} className="shrink-0" />
+        <span>{flashKey === `save-${section}` ? flashLabel : 'Salvar'}</span>
       </button>
       {allowClear && (
         <button
@@ -717,28 +753,32 @@ export function LoadsTab({
               });
             }
           }}
-          className="flex-1 min-w-[22%] min-h-[40px] px-2 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] text-[13px] font-semibold"
+          className="flex-1 min-w-[22%] min-h-[40px] px-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[13px] font-semibold flex items-center justify-center gap-1 active:scale-[0.98] transition-all"
         >
-          Limpar
+          <RotateCcw size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
+          <span>Limpar</span>
         </button>
       )}
     </div>
   );
 
   const inputClass =
-    'w-full h-[40px] rounded-[8px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] text-[16px] font-semibold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1B2A4E]';
+    'w-full h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 text-[16px] font-semibold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600';
 
   return (
     <div className="space-y-3">
       {/* Veículos e base de cálculo */}
-      <section className="bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654] rounded-[14px] p-3 space-y-2.5">
-        <h2 className="text-[12.5px] font-bold uppercase tracking-wide text-[#52607A] dark:text-[#98A6C3]">
-          Veículos e base de cálculo
-        </h2>
+      <section className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2.5">
+        <div className="flex items-center gap-1.5">
+          <Truck size={16} className="text-blue-700 dark:text-blue-400 shrink-0" />
+          <h2 className="text-[12.5px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
+            Veículos e base de cálculo
+          </h2>
+        </div>
 
         <div className="grid grid-cols-2 gap-2">
           <label className="block space-y-1">
-            <span className="text-[10.5px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+            <span className="text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Carreta (paletes)
             </span>
             <input
@@ -760,7 +800,7 @@ export function LoadsTab({
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[10.5px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+            <span className="text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               TRUK (paletes)
             </span>
             <input
@@ -786,10 +826,10 @@ export function LoadsTab({
           <button
             type="button"
             onClick={() => onChangeLoadsConfig({ ...loadsConfig, carretaPaletes: 26 })}
-            className={`min-h-[38px] rounded-[9px] text-[12.5px] font-semibold border transition-colors ${
+            className={`min-h-[38px] rounded-xl text-[12.5px] font-semibold border transition-colors ${
               loadsConfig.carretaPaletes === 26
-                ? 'bg-[#2F6FED] text-white border-[#2F6FED]'
-                : 'bg-[#F3F5F9] dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] border-[#DDE3EE] dark:border-[#2A3654]'
+                ? 'bg-blue-700 text-white border-blue-700 shadow-xs'
+                : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
             Carreta 26
@@ -797,10 +837,10 @@ export function LoadsTab({
           <button
             type="button"
             onClick={() => onChangeLoadsConfig({ ...loadsConfig, carretaPaletes: 27 })}
-            className={`min-h-[38px] rounded-[9px] text-[12.5px] font-semibold border transition-colors ${
+            className={`min-h-[38px] rounded-xl text-[12.5px] font-semibold border transition-colors ${
               loadsConfig.carretaPaletes === 27
-                ? 'bg-[#2F6FED] text-white border-[#2F6FED]'
-                : 'bg-[#F3F5F9] dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] border-[#DDE3EE] dark:border-[#2A3654]'
+                ? 'bg-blue-700 text-white border-blue-700 shadow-xs'
+                : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
             Carreta 27
@@ -808,10 +848,10 @@ export function LoadsTab({
           <button
             type="button"
             onClick={() => onChangeLoadsConfig({ ...loadsConfig, trukPaletes: 14 })}
-            className={`min-h-[38px] rounded-[9px] text-[12.5px] font-semibold border transition-colors ${
+            className={`min-h-[38px] rounded-xl text-[12.5px] font-semibold border transition-colors ${
               loadsConfig.trukPaletes === 14
-                ? 'bg-[#2F6FED] text-white border-[#2F6FED]'
-                : 'bg-[#F3F5F9] dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] border-[#DDE3EE] dark:border-[#2A3654]'
+                ? 'bg-blue-700 text-white border-blue-700 shadow-xs'
+                : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
             TRUK 14
@@ -820,7 +860,7 @@ export function LoadsTab({
 
         <div className="grid grid-cols-2 gap-2">
           <label className="block space-y-1">
-            <span className="text-[10.5px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+            <span className="text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Máx. carretas (opcional)
             </span>
             <input
@@ -840,7 +880,7 @@ export function LoadsTab({
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[10.5px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+            <span className="text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Máx. TRUKs (opcional)
             </span>
             <input
@@ -861,7 +901,7 @@ export function LoadsTab({
         </div>
 
         <div className="pt-1 space-y-1.5">
-          <div className="text-[10.5px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+          <div className="text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Base da carga automática
           </div>
           <div className="grid grid-cols-2 gap-1.5">
@@ -877,10 +917,10 @@ export function LoadsTab({
                 key={baseKey}
                 type="button"
                 onClick={() => onChangeLoadsConfig({ ...loadsConfig, base: baseKey })}
-                className={`min-h-[38px] px-2 rounded-[9px] text-[12.5px] font-semibold border transition-colors ${
+                className={`min-h-[38px] px-2 rounded-xl text-[12.5px] font-semibold border transition-colors ${
                   loadsConfig.base === baseKey
-                    ? 'bg-[#2F6FED] text-white border-[#2F6FED]'
-                    : 'bg-[#F3F5F9] dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] border-[#DDE3EE] dark:border-[#2A3654]'
+                    ? 'bg-blue-700 text-white border-blue-700 shadow-xs'
+                    : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 {label}
@@ -889,22 +929,22 @@ export function LoadsTab({
           </div>
         </div>
 
-        <div className="pt-1 border-t border-[#EDF1F7] dark:border-[#24304C] flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
             Somar físico ao Estoque SAP (todos):
           </span>
           <div className="flex gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => onToggleAllSomarAoSap(false)}
-              className="min-h-[32px] px-2.5 rounded-[8px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] text-[11.5px] font-semibold"
+              className="min-h-[32px] px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11.5px] font-semibold transition-colors"
             >
               Todos Não
             </button>
             <button
               type="button"
               onClick={() => onToggleAllSomarAoSap(true)}
-              className="min-h-[32px] px-2.5 rounded-[8px] border border-[#1E8E4E]/40 bg-[#1E8E4E]/10 text-[#1E8E4E] dark:text-[#45C279] text-[11.5px] font-semibold"
+              className="min-h-[32px] px-2.5 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 text-[11.5px] font-semibold transition-colors"
             >
               Todos Sim
             </button>
@@ -913,12 +953,19 @@ export function LoadsTab({
       </section>
 
       {/* Carga automática */}
-      <section className="bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654] rounded-[14px] p-3 space-y-2">
-        <h2 className="text-[12.5px] font-bold uppercase tracking-wide text-[#52607A] dark:text-[#98A6C3]">
-          Carga automática
-        </h2>
-        <div className="text-[12px] text-[#52607A] dark:text-[#98A6C3]">
-          Base: <strong className="text-[#14213D] dark:text-[#E8EDF8]">{BASE_LABELS[loadsConfig.base]}</strong>. Calculada automaticamente a partir do estoque físico, movimentações e SAP.
+      <section className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2">
+        <div className="flex items-center gap-1.5">
+          <Layers size={16} className="text-blue-700 dark:text-blue-400 shrink-0" />
+          <h2 className="text-[12.5px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
+            Carga automática
+          </h2>
+        </div>
+        <div className="text-[12px] text-slate-500 dark:text-slate-400">
+          Base:{' '}
+          <strong className="text-slate-900 dark:text-slate-50">
+            {BASE_LABELS[loadsConfig.base]}
+          </strong>
+          . Calculada automaticamente a partir do estoque físico, movimentações e SAP.
         </div>
 
         <LoadSummaryView
@@ -935,86 +982,86 @@ export function LoadsTab({
       </section>
 
       {/* Estoque por produto + Resumo Falta p/ SAP */}
-      <section className="bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654] rounded-[14px] p-3 space-y-3">
-        <h2 className="text-[12.5px] font-bold uppercase tracking-wide text-[#52607A] dark:text-[#98A6C3]">
+      <section className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-3">
+        <h2 className="text-[12.5px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
           Estoque por produto
         </h2>
 
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-[12px] bg-[#F3F5F9] dark:bg-[#0F1524] p-2.5 text-center">
-            <b className="block text-[22px] leading-tight text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+          <div className="rounded-xl bg-slate-100/90 dark:bg-slate-800/80 p-2.5 text-center">
+            <b className="block text-[22px] leading-tight text-slate-900 dark:text-slate-50 tabular-nums">
               {formatNumberBR(stockOverview.fisicoTotal)}
             </b>
-            <span className="text-[10px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
-              Físico total (fd)
+            <span className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              Físico contado (fd)
             </span>
           </div>
 
-          <div className="rounded-[12px] bg-[#F3F5F9] dark:bg-[#0F1524] p-2.5 text-center">
-            <b className="block text-[22px] leading-tight text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+          <div className="rounded-xl bg-slate-100/90 dark:bg-slate-800/80 p-2.5 text-center">
+            <b className="block text-[22px] leading-tight text-slate-900 dark:text-slate-50 tabular-nums">
               {formatNumberBR(stockOverview.sapTotal)}
             </b>
-            <span className="text-[10px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+            <span className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Estoque SAP (fd)
             </span>
           </div>
 
-          <div className="rounded-[12px] bg-[#F3F5F9] dark:bg-[#0F1524] p-2.5 text-center">
-            <b className="block text-[22px] leading-tight text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+          <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 p-2.5 text-center">
+            <b className="block text-[22px] leading-tight text-amber-700 dark:text-amber-400 tabular-nums">
               {formatNumberBR(stockOverview.avariaTotal)}
             </b>
-            <span className="text-[10px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+            <span className="text-[10px] font-bold uppercase tracking-wide text-amber-700/80 dark:text-amber-400/80">
               Avaria
             </span>
           </div>
 
-          <div className="rounded-[12px] bg-[#F3F5F9] dark:bg-[#0F1524] p-2.5 text-center">
-            <b className="block text-[22px] leading-tight text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
-              {stockOverview.sapTotal > 0 || stockOverview.fisicoTotal !== 0 || stockOverview.avariaTotal !== 0
+          <div className="rounded-xl bg-slate-100/90 dark:bg-slate-800/80 p-2.5 text-center">
+            <b className="block text-[22px] leading-tight text-slate-900 dark:text-slate-50 tabular-nums">
+              {stockOverview.sapTotal > 0 || stockOverview.fisicoTotal !== 0
                 ? `${stockOverview.difTotal > 0 ? '+' : ''}${formatNumberBR(stockOverview.difTotal)}`
                 : '—'}
             </b>
-            <span className="text-[10px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
-              Diferença (Fís − SAP)
+            <span className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              Diferença pendente
             </span>
           </div>
         </div>
 
         {stockOverview.faltaFardosTotal > 0 && (
-          <div className="rounded-[12px] border border-[#E08A00]/45 bg-[#FFF7E6] dark:bg-[#2A2111] p-2.5 space-y-2">
-            <div className="text-[11px] font-bold uppercase text-[#8A5A00] dark:text-[#F5B942]">
+          <div className="rounded-xl border border-amber-300/80 bg-amber-50/70 dark:bg-amber-950/30 dark:border-amber-800/70 p-2.5 space-y-2">
+            <div className="text-[11px] font-bold uppercase tracking-wide text-amber-800 dark:text-amber-300">
               Total faltante para completar o Estoque SAP
             </div>
             <div className="grid grid-cols-4 gap-1.5 text-center">
-              <div className="rounded-[8px] bg-white/85 dark:bg-[#0F1524]/70 py-1.5 px-1">
-                <div className="text-[10px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+              <div className="rounded-lg bg-white/90 dark:bg-slate-900/80 py-1.5 px-1">
+                <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                   Paletes
                 </div>
-                <div className="text-[15px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+                <div className="text-[15px] font-bold text-slate-900 dark:text-slate-50 tabular-nums">
                   {formatNumberBR(stockOverview.faltaPaletesTotal)}
                 </div>
               </div>
-              <div className="rounded-[8px] bg-white/85 dark:bg-[#0F1524]/70 py-1.5 px-1">
-                <div className="text-[10px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+              <div className="rounded-lg bg-white/90 dark:bg-slate-900/80 py-1.5 px-1">
+                <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                   Fardos
                 </div>
-                <div className="text-[15px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+                <div className="text-[15px] font-bold text-slate-900 dark:text-slate-50 tabular-nums">
                   {formatNumberBR(stockOverview.faltaFardosTotal)}
                 </div>
               </div>
-              <div className="rounded-[8px] bg-white/85 dark:bg-[#0F1524]/70 py-1.5 px-1">
-                <div className="text-[10px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+              <div className="rounded-lg bg-white/90 dark:bg-slate-900/80 py-1.5 px-1">
+                <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                   Carretas
                 </div>
-                <div className="text-[15px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+                <div className="text-[15px] font-bold text-slate-900 dark:text-slate-50 tabular-nums">
                   {formatNumberBR(stockOverview.faltaFrotaTotal.carretas)}
                 </div>
               </div>
-              <div className="rounded-[8px] bg-white/85 dark:bg-[#0F1524]/70 py-1.5 px-1">
-                <div className="text-[10px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+              <div className="rounded-lg bg-white/90 dark:bg-slate-900/80 py-1.5 px-1">
+                <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                   TRUKs
                 </div>
-                <div className="text-[15px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+                <div className="text-[15px] font-bold text-slate-900 dark:text-slate-50 tabular-nums">
                   {formatNumberBR(stockOverview.faltaFrotaTotal.truks)}
                 </div>
               </div>
@@ -1027,41 +1074,41 @@ export function LoadsTab({
             const state = items[product.codigo];
             if (!state) return null;
             const t = computeItemTotals(state, loadsConfig);
-            const hasComparable = t.estoqueSapFardos > 0 || t.fisicoComAvariasFardos !== 0;
+            const hasComparable = t.estoqueSapFardos > 0 || t.estoqueFisicoTotalFardos !== 0;
             const difVal = hasComparable ? t.diferencaFisicoSap : null;
 
             return (
               <div
                 key={product.codigo}
-                className="rounded-[12px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] p-2.5 space-y-2"
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 p-2.5 space-y-2"
               >
                 <div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[15px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+                    <span className="text-[15px] font-bold text-slate-900 dark:text-slate-50 tabular-nums">
                       {product.codigo}
                     </span>
-                    <span className="text-[11px] text-[#52607A] dark:text-[#98A6C3] truncate">
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
                       {product.descricao}
                     </span>
                   </div>
-                  <div className="text-[10.5px] text-[#52607A] dark:text-[#98A6C3]">
+                  <div className="text-[10.5px] text-slate-500 dark:text-slate-400">
                     {product.unidade ? `UN ${product.unidade} · ` : ''}
                     Paletização {t.fardosPorPalete} fardos/palete
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+                <div className="flex items-center justify-between gap-2 pb-1 border-b border-slate-200/80 dark:border-slate-800">
+                  <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                     Somar físico ao Estoque SAP?
                   </span>
-                  <div className="inline-flex rounded-[8px] p-0.5 bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654]">
+                  <div className="inline-flex rounded-lg p-0.5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700">
                     <button
                       type="button"
                       onClick={() => onToggleSomarAoSap(product.codigo, false)}
-                      className={`min-h-[26px] px-2 rounded-[6px] text-[11px] font-semibold ${
+                      className={`min-h-[26px] px-2 rounded-md text-[11px] font-semibold transition-colors ${
                         !state.somarAoSap
-                          ? 'bg-[#1B2A4E] text-white'
-                          : 'text-[#52607A] dark:text-[#98A6C3]'
+                          ? 'bg-slate-900 dark:bg-blue-700 text-white'
+                          : 'text-slate-500 dark:text-slate-400'
                       }`}
                     >
                       Não
@@ -1069,10 +1116,10 @@ export function LoadsTab({
                     <button
                       type="button"
                       onClick={() => onToggleSomarAoSap(product.codigo, true)}
-                      className={`min-h-[26px] px-2 rounded-[6px] text-[11px] font-semibold ${
+                      className={`min-h-[26px] px-2 rounded-md text-[11px] font-semibold transition-colors ${
                         state.somarAoSap
-                          ? 'bg-[#1E8E4E] text-white'
-                          : 'text-[#52607A] dark:text-[#98A6C3]'
+                          ? 'bg-emerald-600 text-white'
+                          : 'text-slate-500 dark:text-slate-400'
                       }`}
                     >
                       Sim
@@ -1081,7 +1128,7 @@ export function LoadsTab({
                 </div>
 
                 <div className="grid grid-cols-[84px_1fr_1fr_76px] gap-1.5 items-center">
-                  <span className="text-[10px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+                  <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
                     Est. físico
                   </span>
                   <input
@@ -1122,13 +1169,13 @@ export function LoadsTab({
                     }
                     className={inputClass}
                   />
-                  <b className="text-right text-[14px] tabular-nums">
+                  <b className="text-right text-[14px] text-slate-900 dark:text-slate-50 tabular-nums">
                     {formatNumberBR(t.estoqueFisicoInicialFardos)}
                   </b>
                 </div>
 
                 <div className="grid grid-cols-[84px_1fr_1fr_76px] gap-1.5 items-center">
-                  <span className="text-[10px] font-bold uppercase text-[#E08A00] dark:text-[#F5A82E]">
+                  <span className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">
                     Avarias (fís.)
                   </span>
                   <input
@@ -1171,13 +1218,13 @@ export function LoadsTab({
                     }
                     className={inputClass}
                   />
-                  <b className="text-right text-[14px] text-[#E08A00] dark:text-[#F5A82E] tabular-nums">
+                  <b className="text-right text-[14px] text-amber-700 dark:text-amber-400 tabular-nums">
                     {formatNumberBR(t.avariasFisicoFardos)}
                   </b>
                 </div>
 
                 <div className="grid grid-cols-[84px_1fr_1fr_76px] gap-1.5 items-center">
-                  <span className="text-[10px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+                  <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
                     Estoque SAP
                   </span>
                   <input
@@ -1212,96 +1259,101 @@ export function LoadsTab({
                     }
                     className={inputClass}
                   />
-                  <b className="text-right text-[14px] tabular-nums">
+                  <b className="text-right text-[14px] text-slate-900 dark:text-slate-50 tabular-nums">
                     {formatNumberBR(t.estoqueSapFardos)}
                   </b>
                 </div>
 
-                <div className="grid grid-cols-[84px_1fr_76px] gap-1.5 items-center text-[11px]">
-                  <span className="font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
-                    Avaria total
-                  </span>
-                  <span className="text-center text-[#52607A] dark:text-[#98A6C3]">
-                    est. físico + lançamentos
-                  </span>
-                  <b className="text-right text-[13.5px] tabular-nums">
-                    {formatNumberBR(t.avariasFardos)}
-                  </b>
-                </div>
+                <div className="pt-1 border-t border-slate-200/70 dark:border-slate-800 space-y-1">
+                  <div className="grid grid-cols-[84px_1fr_76px] gap-1.5 items-center text-[11px]">
+                    <span className="font-bold uppercase text-slate-500 dark:text-slate-400">
+                      Avaria total
+                    </span>
+                    <span className="text-center text-slate-500 dark:text-slate-400">
+                      est. físico + lançamentos
+                    </span>
+                    <b className="text-right text-[13.5px] text-slate-900 dark:text-slate-50 tabular-nums">
+                      {formatNumberBR(t.avariasFardos)}
+                    </b>
+                  </div>
 
-                <div className="grid grid-cols-[84px_1fr_76px] gap-1.5 items-center text-[11px]">
-                  <span className="font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
-                    Faturado
-                  </span>
-                  <span className="text-center text-[#52607A] dark:text-[#98A6C3]">
-                    lançamentos de saída
-                  </span>
-                  <b className="text-right text-[13.5px] tabular-nums">
-                    {formatNumberBR(t.saidasFardos)}
-                  </b>
-                </div>
+                  <div className="grid grid-cols-[84px_1fr_76px] gap-1.5 items-center text-[11px]">
+                    <span className="font-bold uppercase text-slate-500 dark:text-slate-400">
+                      Faturado
+                    </span>
+                    <span className="text-center text-slate-500 dark:text-slate-400">
+                      lançamentos de saída
+                    </span>
+                    <b className="text-right text-[13.5px] text-slate-900 dark:text-slate-50 tabular-nums">
+                      {formatNumberBR(t.saidasFardos)}
+                    </b>
+                  </div>
 
-                <div className="grid grid-cols-[84px_1fr_76px] gap-1.5 items-center text-[11px]">
-                  <span className="font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
-                    Devolução
-                  </span>
-                  <span className="text-center text-[#52607A] dark:text-[#98A6C3]">
-                    lançamentos de entrada
-                  </span>
-                  <b className="text-right text-[13.5px] tabular-nums">
-                    {formatNumberBR(t.entradasFardos)}
-                  </b>
-                </div>
+                  <div className="grid grid-cols-[84px_1fr_76px] gap-1.5 items-center text-[11px]">
+                    <span className="font-bold uppercase text-slate-500 dark:text-slate-400">
+                      Devolução
+                    </span>
+                    <span className="text-center text-slate-500 dark:text-slate-400">
+                      lançamentos de entrada
+                    </span>
+                    <b className="text-right text-[13.5px] text-slate-900 dark:text-slate-50 tabular-nums">
+                      {formatNumberBR(t.entradasFardos)}
+                    </b>
+                  </div>
 
-                <div className="grid grid-cols-[84px_1fr_76px] gap-1.5 items-center text-[11px]">
-                  <span className="font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
-                    Físico total
-                  </span>
-                  <span className="text-center text-[#52607A] dark:text-[#98A6C3]">
-                    inicial + E − S − avarias
-                  </span>
-                  <b className="text-right text-[13.5px] tabular-nums">
-                    {formatNumberBR(t.estoqueFisicoTotalFardos)}
-                  </b>
-                </div>
+                  <div className="grid grid-cols-[84px_1fr_76px] gap-1.5 items-center text-[11px]">
+                    <span className="font-bold uppercase text-slate-500 dark:text-slate-400">
+                      Físico contado
+                    </span>
+                    <span className="text-center text-slate-500 dark:text-slate-400">
+                      contagem + E − S
+                    </span>
+                    <b className="text-right text-[13.5px] text-slate-900 dark:text-slate-50 tabular-nums">
+                      {formatNumberBR(t.estoqueFisicoTotalFardos)}
+                    </b>
+                  </div>
 
-                <div className="grid grid-cols-[84px_1fr_76px] gap-1.5 items-center text-[11px]">
-                  <span className="font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
-                    Diferença
-                  </span>
-                  <span className="text-center text-[#52607A] dark:text-[#98A6C3]">
-                    físico − (SAP − avarias)
-                  </span>
-                  <b
-                    className={`rounded-[8px] py-1.5 px-1 text-center text-[13px] tabular-nums ${
-                      difVal === null
-                        ? 'bg-white dark:bg-[#192238] text-[#14213D] dark:text-[#E8EDF8]'
-                        : difVal === 0
-                          ? 'bg-[#D8F2E1] text-[#14663A]'
-                          : difVal < 0
-                            ? 'bg-[#FBDCDC] text-[#A02323]'
-                            : 'bg-[#FFF0CF] text-[#8A5A00]'
-                    }`}
-                  >
-                    {difVal === null
-                      ? '—'
-                      : `${difVal > 0 ? '+' : ''}${formatNumberBR(difVal)}`}
-                  </b>
+                  <div className="grid grid-cols-[84px_1fr_76px] gap-1.5 items-center text-[11px] pt-0.5">
+                    <span className="font-bold uppercase text-slate-500 dark:text-slate-400">
+                      Dif. pendente
+                    </span>
+                    <span className="text-center text-slate-500 dark:text-slate-400">
+                      falta inicial abatida p/ avarias
+                    </span>
+                    <b
+                      className={`rounded-lg py-1.5 px-1 text-center text-[13px] tabular-nums ${
+                        difVal === null
+                          ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 border border-slate-200 dark:border-slate-700'
+                          : difVal === 0
+                            ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
+                            : difVal < 0
+                              ? 'bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800'
+                              : 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
+                      }`}
+                    >
+                      {difVal === null
+                        ? '—'
+                        : `${difVal > 0 ? '+' : ''}${formatNumberBR(difVal)}`}
+                    </b>
+                  </div>
                 </div>
 
                 {!state.somarAoSap && t.estoqueSapFardos > 0 && (
-                  <div className="rounded-[10px] border border-[#E08A00]/40 bg-[#FFF7E6] dark:bg-[#2A2111] px-2.5 py-2 text-[11.5px] tabular-nums space-y-0.5">
-                    <div className="font-bold text-[#8A5A00] dark:text-[#F5B942]">
+                  <div className="rounded-xl border border-amber-300/80 bg-amber-50/70 dark:bg-amber-950/30 dark:border-amber-800/70 px-2.5 py-2 text-[11.5px] tabular-nums space-y-0.5">
+                    <div className="font-bold text-amber-800 dark:text-amber-300">
                       {t.faltaSapFardos > 0
-                        ? `Falta p/ Estoque SAP: ${formatNumberBR(t.faltaSapFardos)} fd`
-                        : 'Estoque SAP completo (0 fd faltando)'}
+                        ? `Falta não explicada: ${formatNumberBR(t.faltaSapFardos)} fd`
+                        : t.excedenteSapFardos > 0
+                          ? `Sobra: +${formatNumberBR(t.excedenteSapFardos)} fd (0 fd faltando)`
+                          : 'Estoque SAP completo (0 fd faltando)'}
                     </div>
                     {t.faltaSapFardos > 0 && (
-                      <div className="text-[#52607A] dark:text-[#C5CFDF]">
-                        Paletes: <b>{formatNumberBR(t.faltaPaletes.necessarios)}</b> (
+                      <div className="text-slate-600 dark:text-slate-300">
+                        Paletes: <b className="text-slate-900 dark:text-slate-50">{formatNumberBR(t.faltaPaletes.necessarios)}</b> (
                         {t.faltaPaletes.completos} comp
                         {t.faltaPaletes.restantes > 0 ? ` + ${t.faltaPaletes.restantes} fd` : ''}) ·{' '}
-                        <b>{t.faltaFrota.carretas}</b> carr. · <b>{t.faltaFrota.truks}</b> TRUK(s)
+                        <b className="text-slate-900 dark:text-slate-50">{t.faltaFrota.carretas}</b> carr. ·{' '}
+                        <b className="text-slate-900 dark:text-slate-50">{t.faltaFrota.truks}</b> TRUK(s)
                       </div>
                     )}
                   </div>
@@ -1316,18 +1368,24 @@ export function LoadsTab({
       <details
         open={Boolean(loadsConfig.openSections.man)}
         onToggle={(e) => toggleSection('man', (e.target as HTMLDetailsElement).open)}
-        className="bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654] rounded-[14px] p-3"
+        className="group bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
       >
-        <summary className="cursor-pointer text-[12.5px] font-bold uppercase tracking-wide text-[#52607A] dark:text-[#98A6C3] flex items-center justify-between list-none">
-          <span>Carga manual</span>
-          <span className="text-[16px]">+</span>
+        <summary className="cursor-pointer text-[12.5px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200 flex items-center justify-between list-none">
+          <span className="flex items-center gap-1.5">
+            <Calculator size={16} className="text-blue-700 dark:text-blue-400 shrink-0" />
+            <span>Carga manual</span>
+          </span>
+          <ChevronDown
+            size={18}
+            className="text-slate-400 dark:text-slate-500 transition-transform group-open:rotate-180"
+          />
         </summary>
 
         <div className="mt-3 space-y-2.5">
           {loadsConfig.lines.map((line, idx) => (
             <div
               key={idx}
-              className="rounded-[12px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] p-2.5 space-y-2"
+              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 p-2.5 space-y-2"
             >
               {renderProductPicker(line, (next) => {
                 const updated = [...loadsConfig.lines];
@@ -1336,7 +1394,7 @@ export function LoadsTab({
               })}
 
               <label className="block space-y-1">
-                <span className="text-[10.5px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+                <span className="text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   Quantidade de fardos
                 </span>
                 <input
@@ -1372,7 +1430,7 @@ export function LoadsTab({
                       };
                       onChangeLoadsConfig({ ...loadsConfig, lines: updated });
                     }}
-                    className="flex-1 min-h-[36px] px-2 rounded-[8px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#192238] text-[12px] font-semibold"
+                    className="flex-1 min-h-[36px] px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[12px] font-semibold transition-colors"
                   >
                     Usar total do app
                   </button>
@@ -1385,9 +1443,10 @@ export function LoadsTab({
                       const updated = loadsConfig.lines.filter((_, i) => i !== idx);
                       onChangeLoadsConfig({ ...loadsConfig, lines: updated });
                     }}
-                    className="min-h-[36px] px-3 rounded-[8px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#192238] text-[12px] font-semibold text-[#D33F3F]"
+                    className="min-h-[36px] px-3 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-slate-900 hover:bg-red-50 dark:hover:bg-red-950/30 text-[12px] font-semibold text-red-600 dark:text-red-400 flex items-center gap-1 transition-colors"
                   >
-                    ✕ Remover
+                    <Trash2 size={13} />
+                    <span>Remover</span>
                   </button>
                 )}
               </div>
@@ -1406,9 +1465,10 @@ export function LoadsTab({
                   ],
                 })
               }
-              className="min-h-[40px] px-2 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[13px] font-semibold"
+              className="min-h-[40px] px-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[13px] font-semibold flex items-center justify-center gap-1 transition-colors"
             >
-              + Produto
+              <Plus size={15} />
+              <span>Produto</span>
             </button>
             <button
               type="button"
@@ -1433,7 +1493,7 @@ export function LoadsTab({
                   triggerFlash('pullAll', 'Sem totais no app');
                 }
               }}
-              className="min-h-[40px] px-2 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[13px] font-semibold"
+              className="min-h-[40px] px-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[13px] font-semibold transition-colors"
             >
               {flashKey === 'pullAll' ? flashLabel : 'Todos os totais do app'}
             </button>
@@ -1448,11 +1508,17 @@ export function LoadsTab({
       <details
         open={Boolean(loadsConfig.openSections.dif)}
         onToggle={(e) => toggleSection('dif', (e.target as HTMLDetailsElement).open)}
-        className="bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654] rounded-[14px] p-3"
+        className="group bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
       >
-        <summary className="cursor-pointer text-[12.5px] font-bold uppercase tracking-wide text-[#52607A] dark:text-[#98A6C3] flex items-center justify-between list-none">
-          <span>Calculadora de diferença</span>
-          <span className="text-[16px]">+</span>
+        <summary className="cursor-pointer text-[12.5px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200 flex items-center justify-between list-none">
+          <span className="flex items-center gap-1.5">
+            <Scale size={16} className="text-blue-700 dark:text-blue-400 shrink-0" />
+            <span>Calculadora de diferença</span>
+          </span>
+          <ChevronDown
+            size={18}
+            className="text-slate-400 dark:text-slate-500 transition-transform group-open:rotate-180"
+          />
         </summary>
 
         <div className="mt-3 space-y-2.5">
@@ -1464,7 +1530,7 @@ export function LoadsTab({
           )}
 
           <label className="block space-y-1">
-            <span className="text-[10.5px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+            <span className="text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Fardos divergentes
             </span>
             <input
@@ -1495,11 +1561,17 @@ export function LoadsTab({
       <details
         open={Boolean(loadsConfig.openSections.cmp)}
         onToggle={(e) => toggleSection('cmp', (e.target as HTMLDetailsElement).open)}
-        className="bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654] rounded-[14px] p-3"
+        className="group bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
       >
-        <summary className="cursor-pointer text-[12.5px] font-bold uppercase tracking-wide text-[#52607A] dark:text-[#98A6C3] flex items-center justify-between list-none">
-          <span>Comparação de conferência</span>
-          <span className="text-[16px]">+</span>
+        <summary className="cursor-pointer text-[12.5px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200 flex items-center justify-between list-none">
+          <span className="flex items-center gap-1.5">
+            <Scale size={16} className="text-blue-700 dark:text-blue-400 shrink-0" />
+            <span>Comparação de conferência</span>
+          </span>
+          <ChevronDown
+            size={18}
+            className="text-slate-400 dark:text-slate-500 transition-transform group-open:rotate-180"
+          />
         </summary>
 
         <div className="mt-3 space-y-2.5">
@@ -1512,7 +1584,7 @@ export function LoadsTab({
 
           <div className="grid grid-cols-2 gap-2">
             <label className="block space-y-1">
-              <span className="text-[10.5px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+              <span className="text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 No sistema
               </span>
               <input
@@ -1535,7 +1607,7 @@ export function LoadsTab({
             </label>
 
             <label className="block space-y-1">
-              <span className="text-[10.5px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+              <span className="text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 Conferido
               </span>
               <input
@@ -1577,24 +1649,24 @@ export function LoadsTab({
                 },
               });
             }}
-            className="w-full min-h-[38px] rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[13px] font-semibold"
+            className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[13px] font-semibold transition-colors"
           >
             {flashKey === 'pullConf' ? flashLabel : 'Usar total do app como conferido'}
           </button>
 
           {cmpData.sis === 0 && cmpData.conf === 0 ? (
-            <div className="text-[12px] text-[#52607A] dark:text-[#98A6C3]">
+            <div className="text-[12px] text-slate-500 dark:text-slate-400">
               Informe as quantidades do sistema e da conferência.
             </div>
           ) : (
             <div className="space-y-2">
               <div
-                className={`rounded-[12px] p-2.5 text-center font-bold text-[14.5px] tabular-nums ${
+                className={`rounded-xl p-2.5 text-center font-bold text-[14.5px] tabular-nums border ${
                   cmpData.dif < 0
-                    ? 'bg-[#FBDCDC] text-[#A02323]'
+                    ? 'bg-red-50/80 dark:bg-red-950/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-900/60'
                     : cmpData.dif > 0
-                      ? 'bg-[#FFF0CF] text-[#8A5A00]'
-                      : 'bg-[#D8F2E1] text-[#14663A]'
+                      ? 'bg-amber-50/80 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
+                      : 'bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/60'
                 }`}
               >
                 {cmpData.dif < 0
@@ -1618,28 +1690,34 @@ export function LoadsTab({
       <details
         open={Boolean(loadsConfig.openSections.hist)}
         onToggle={(e) => toggleSection('hist', (e.target as HTMLDetailsElement).open)}
-        className="bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654] rounded-[14px] p-3"
+        className="group bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
       >
-        <summary className="cursor-pointer text-[12.5px] font-bold uppercase tracking-wide text-[#52607A] dark:text-[#98A6C3] flex items-center justify-between list-none">
-          <span>Histórico ({history.length})</span>
-          <span className="text-[16px]">+</span>
+        <summary className="cursor-pointer text-[12.5px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200 flex items-center justify-between list-none">
+          <span className="flex items-center gap-1.5">
+            <History size={16} className="text-blue-700 dark:text-blue-400 shrink-0" />
+            <span>Histórico ({history.length})</span>
+          </span>
+          <ChevronDown
+            size={18}
+            className="text-slate-400 dark:text-slate-500 transition-transform group-open:rotate-180"
+          />
         </summary>
 
         <div className="mt-3 space-y-2">
           {history.length === 0 ? (
-            <div className="text-[12px] text-[#52607A] dark:text-[#98A6C3]">
+            <div className="text-[12px] text-slate-500 dark:text-slate-400">
               Nenhum cálculo salvo. Use o botão Salvar em cada ferramenta.
             </div>
           ) : (
             <>
-              <div className="divide-y divide-dashed divide-[#DDE3EE] dark:divide-[#2A3654]">
+              <div className="divide-y divide-dashed divide-slate-200 dark:divide-slate-800">
                 {history.map((entry) => {
                   const isConfirming = confirmHistId === entry.id;
                   return (
                     <div key={entry.id} className="py-2 space-y-1">
                       <div className="flex items-center justify-between gap-2 text-[12px]">
-                        <b className="text-[#14213D] dark:text-[#E8EDF8]">{entry.tipo}</b>
-                        <span className="text-[#52607A] dark:text-[#98A6C3] flex-1 tabular-nums">
+                        <b className="text-slate-900 dark:text-slate-50">{entry.tipo}</b>
+                        <span className="text-slate-500 dark:text-slate-400 flex-1 tabular-nums">
                           {formatDateTimeBR(entry.timestamp)}
                         </span>
                         <button
@@ -1653,16 +1731,16 @@ export function LoadsTab({
                             setConfirmHistId(null);
                             onDeleteHistoryItem(entry.id);
                           }}
-                          className={`min-h-[30px] px-2 rounded-[7px] text-[11.5px] font-semibold ${
+                          className={`min-h-[30px] px-2 rounded-lg text-[11.5px] font-semibold transition-colors ${
                             isConfirming
-                              ? 'bg-[#D33F3F] text-white'
-                              : 'border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[#52607A] dark:text-[#98A6C3]'
+                              ? 'bg-red-600 text-white'
+                              : 'border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'
                           }`}
                         >
                           {isConfirming ? 'Confirmar?' : '✕'}
                         </button>
                       </div>
-                      <pre className="whitespace-pre-wrap font-sans text-[11.5px] text-[#14213D] dark:text-[#E8EDF8] leading-snug">
+                      <pre className="whitespace-pre-wrap font-sans text-[11.5px] text-slate-700 dark:text-slate-200 leading-snug">
                         {entry.texto}
                       </pre>
                     </div>
@@ -1681,10 +1759,10 @@ export function LoadsTab({
                   setConfirmClearHist(false);
                   onClearHistory();
                 }}
-                className={`w-full min-h-[40px] rounded-[10px] text-[13px] font-semibold ${
+                className={`w-full min-h-[40px] rounded-xl text-[13px] font-semibold transition-colors ${
                   confirmClearHist
-                    ? 'bg-[#D33F3F] text-white'
-                    : 'border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8]'
+                    ? 'bg-red-600 text-white'
+                    : 'border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
                 }`}
               >
                 {confirmClearHist ? 'Confirmar limpeza?' : 'Limpar histórico'}

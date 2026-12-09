@@ -1,6 +1,6 @@
 export type MovementType = 'entrada' | 'saida' | 'avaria';
 
-export type AppTab = 'conferencia' | 'cargas';
+export type AppTab = 'conferencia' | 'atualizado' | 'cargas';
 
 export type AutoLoadBase = 'falta_sap' | 'sap' | 'tot' | 'cnt';
 
@@ -103,6 +103,8 @@ export interface ItemTotals {
   fisicoComAvariasFardos: number;
   totalFardos: number;
   saldoComAvarias: number;
+  diferencaInicialFardos: number;
+  faltaInicialFardos: number;
   diferencaFisicoSap: number;
   faltaSapFardos: number;
   excedenteSapFardos: number;

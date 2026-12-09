@@ -219,39 +219,41 @@ export function computeItemTotals(
 
   const avariasFardos = avariasFisicoFardos + avariasMovFardos;
 
-  // Contagem inicial + entradas - saídas - avarias (físico + lançamentos) representam o estoque físico real no depósito
+  // A avaria NÃO é entrada e NÃO aumenta o físico contado:
+  // Físico contado = Contagem de bons + Entradas − Saídas
   const estoqueFisicoTotalFardos =
-    estoqueFisicoInicialFardos + entradasFardos - saidasFardos - avariasFardos;
-  const fisicoComAvariasFardos =
     estoqueFisicoInicialFardos + entradasFardos - saidasFardos;
 
-  // Estoque SAP só é somado ao estoque físico + movimentações se o usuário apontar que SIM
+  const fisicoComAvariasFardos = estoqueFisicoTotalFardos;
+
+  // Estoque SAP só é somado ao físico quando o usuário apontar que SIM
   const totalFardos = state.somarAoSap
     ? estoqueSapFardos + estoqueFisicoTotalFardos
     : estoqueFisicoTotalFardos;
 
-  const saldoComAvarias = state.somarAoSap
-    ? estoqueSapFardos + fisicoComAvariasFardos
-    : fisicoComAvariasFardos;
+  const saldoComAvarias = totalFardos;
 
-  const sapEfetivoFardos =
-    estoqueSapFardos > 0 ? Math.max(0, estoqueSapFardos - avariasFardos) : 0;
+  // Diferença inicial = Estoque bom contado + movimentações válidas − Estoque SAP
+  const diferencaInicialFardos = estoqueFisicoTotalFardos - estoqueSapFardos;
+  const faltaInicialFardos = Math.max(0, -diferencaInicialFardos);
 
+  // A avaria é utilizada exclusivamente para abater a diferença negativa (falta inicial), uma única vez
+  const faltaNaoExplicadaFardos = Math.max(0, faltaInicialFardos - avariasFardos);
+  const sobraFardos = Math.max(0, diferencaInicialFardos);
+
+  // Diferença pendente: positiva = sobra; negativa = −(falta não explicada); zero quando avarias explicam a falta
   const diferencaFisicoSap =
-    estoqueSapFardos > 0
-      ? fisicoComAvariasFardos - sapEfetivoFardos
-      : estoqueFisicoTotalFardos;
+    diferencaInicialFardos >= 0
+      ? sobraFardos
+      : faltaNaoExplicadaFardos === 0
+        ? 0
+        : -faltaNaoExplicadaFardos;
 
-  // Todas as avarias diminuem também a quantidade de fardos faltantes para completar o Estoque SAP
   const faltaSapFardos =
-    !state.somarAoSap && estoqueSapFardos > 0 && sapEfetivoFardos > fisicoComAvariasFardos
-      ? sapEfetivoFardos - fisicoComAvariasFardos
-      : 0;
+    !state.somarAoSap && estoqueSapFardos > 0 ? faltaNaoExplicadaFardos : 0;
 
   const excedenteSapFardos =
-    !state.somarAoSap && estoqueSapFardos > 0 && fisicoComAvariasFardos > sapEfetivoFardos
-      ? fisicoComAvariasFardos - sapEfetivoFardos
-      : 0;
+    !state.somarAoSap && estoqueSapFardos > 0 ? sobraFardos : 0;
 
   const faltaPaletes = calcPalletBreakdown(faltaSapFardos, fpp || 1);
   const faltaFrota = calculateFleetPlan(
@@ -278,6 +280,8 @@ export function computeItemTotals(
     fisicoComAvariasFardos,
     totalFardos,
     saldoComAvarias,
+    diferencaInicialFardos,
+    faltaInicialFardos,
     diferencaFisicoSap,
     faltaSapFardos,
     excedenteSapFardos,

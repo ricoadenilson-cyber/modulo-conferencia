@@ -64,27 +64,27 @@ const MOVEMENT_STYLES: Record<
   }
 > = {
   entrada: {
-    color: '#1E8E4E',
-    activeBtn: 'bg-[#1E8E4E] text-white border-[#1E8E4E]',
-    borderClass: 'border-[#1E8E4E]/45 dark:border-[#1E8E4E]/60',
-    bgTint: 'bg-[#1E8E4E]/[0.04] dark:bg-[#1E8E4E]/[0.08]',
-    textClass: 'text-[#1E8E4E] dark:text-[#45C279]',
+    color: '#059669',
+    activeBtn: 'bg-emerald-600 text-white border-emerald-600',
+    borderClass: 'border-emerald-200 dark:border-emerald-800/70',
+    bgTint: 'bg-emerald-50/50 dark:bg-emerald-950/25',
+    textClass: 'text-emerald-700 dark:text-emerald-400',
     launchLabel: 'Lançar Entrada',
   },
   saida: {
-    color: '#D33F3F',
-    activeBtn: 'bg-[#D33F3F] text-white border-[#D33F3F]',
-    borderClass: 'border-[#D33F3F]/45 dark:border-[#D33F3F]/60',
-    bgTint: 'bg-[#D33F3F]/[0.04] dark:bg-[#D33F3F]/[0.08]',
-    textClass: 'text-[#D33F3F] dark:text-[#F06B6B]',
+    color: '#DC2626',
+    activeBtn: 'bg-red-600 text-white border-red-600',
+    borderClass: 'border-red-200 dark:border-red-800/70',
+    bgTint: 'bg-red-50/50 dark:bg-red-950/25',
+    textClass: 'text-red-700 dark:text-red-400',
     launchLabel: 'Lançar Saída',
   },
   avaria: {
-    color: '#E08A00',
-    activeBtn: 'bg-[#E08A00] text-white border-[#E08A00]',
-    borderClass: 'border-[#E08A00]/45 dark:border-[#E08A00]/60',
-    bgTint: 'bg-[#E08A00]/[0.04] dark:bg-[#E08A00]/[0.08]',
-    textClass: 'text-[#E08A00] dark:text-[#F5A82E]',
+    color: '#D97706',
+    activeBtn: 'bg-amber-600 text-white border-amber-600',
+    borderClass: 'border-amber-300/80 dark:border-amber-800/70',
+    bgTint: 'bg-amber-50/60 dark:bg-amber-950/25',
+    textClass: 'text-amber-700 dark:text-amber-400',
     launchLabel: 'Lançar Avaria',
   },
 };
@@ -246,23 +246,23 @@ export function ProductCard({
   };
 
   const inputBaseClass =
-    'w-full h-[40px] rounded-[8px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] text-[16px] font-medium text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1B2A4E] dark:focus:ring-[#4A68B0]';
+    'w-full h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900 text-slate-900 dark:text-slate-50 text-[16px] font-semibold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-900 transition-colors';
 
   return (
     <article
       id={`card-${product.codigo}`}
-      className="bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654] rounded-[14px] p-3 space-y-2.5"
+      className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-3"
     >
       {/* Barra de organização / remoção */}
       {isOrganizing && (
-        <div className="flex items-center justify-between gap-2 pb-1 border-b border-[#EDF1F7] dark:border-[#24304C]">
+        <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               disabled={isFirst}
               onClick={() => onMoveUp(product.codigo)}
               aria-label={`Mover ${product.codigo} para cima`}
-              className="min-h-[34px] min-w-[38px] px-2 rounded-[8px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] flex items-center justify-center disabled:opacity-35"
+              className="min-h-[34px] min-w-[38px] px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center disabled:opacity-35"
             >
               <ChevronUp size={16} />
             </button>
@@ -271,7 +271,7 @@ export function ProductCard({
               disabled={isLast}
               onClick={() => onMoveDown(product.codigo)}
               aria-label={`Mover ${product.codigo} para baixo`}
-              className="min-h-[34px] min-w-[38px] px-2 rounded-[8px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] flex items-center justify-center disabled:opacity-35"
+              className="min-h-[34px] min-w-[38px] px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center disabled:opacity-35"
             >
               <ChevronDown size={16} />
             </button>
@@ -280,10 +280,10 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleRemoveProductClick}
-            className={`min-h-[34px] px-2.5 rounded-[8px] text-[12px] font-semibold transition-colors whitespace-nowrap ${
+            className={`min-h-[34px] px-2.5 rounded-lg text-[12px] font-semibold transition-colors whitespace-nowrap ${
               confirmRemoveProduct
-                ? 'bg-[#D33F3F] text-white border border-[#D33F3F]'
-                : 'border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[#52607A] dark:text-[#98A6C3]'
+                ? 'bg-red-600 text-white border border-red-600'
+                : 'border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300'
             }`}
           >
             {confirmRemoveProduct ? 'Confirmar remoção?' : 'Remover produto'}
@@ -302,22 +302,22 @@ export function ProductCard({
         />
 
         <div className="min-w-0 flex-1">
-          <div className="text-[16px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums leading-tight">
+          <div className="text-[16px] font-bold text-slate-900 dark:text-slate-50 tabular-nums leading-tight">
             {product.codigo}
           </div>
           <div
             title={product.descricao}
-            className="text-[clamp(10.5px,2.9vw,12.5px)] font-medium text-[#52607A] dark:text-[#98A6C3] whitespace-nowrap tracking-[-0.015em] leading-snug mt-0.5 overflow-hidden text-ellipsis"
+            className="text-[clamp(10.5px,2.9vw,12.5px)] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap tracking-[-0.015em] leading-snug mt-0.5 overflow-hidden text-ellipsis"
           >
             {product.descricao}
           </div>
         </div>
 
         {!isOrganizing && (
-          <div className="w-[68px] shrink-0 flex flex-col items-center">
+          <div className="w-[70px] shrink-0 flex flex-col items-center">
             <label
               htmlFor={`fpp-${product.codigo}`}
-              className="text-[10.5px] font-medium text-[#52607A] dark:text-[#98A6C3] whitespace-nowrap mb-1 leading-none"
+              className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap mb-1 leading-none"
             >
               Fardos/palete
             </label>
@@ -329,7 +329,7 @@ export function ProductCard({
               value={item.fardosPorPalete === null ? '' : String(item.fardosPorPalete)}
               onChange={(e) => handleFppChange(e.target.value)}
               onBlur={handleFppBlur}
-              className="w-full h-[38px] rounded-[8px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] text-[16px] font-semibold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1B2A4E] dark:focus:ring-[#4A68B0]"
+              className="w-full h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-50 text-[16px] font-semibold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-900 transition-colors"
             />
           </div>
         )}
@@ -337,9 +337,9 @@ export function ProductCard({
 
       {!isOrganizing && (
         <>
-          {/* 2. Cabeçalho da grade + 3. Linhas ESTOQUE FÍSICO e ESTOQUE SAP */}
-          <div className="space-y-1.5">
-            <div className="grid grid-cols-[minmax(76px,1fr)_64px_64px_76px] sm:grid-cols-[1fr_76px_76px_88px] gap-1.5 items-center text-[11px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+          {/* 2. Cabeçalho da grade + 3. Linhas ESTOQUE FÍSICO, AVARIAS e ESTOQUE SAP */}
+          <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+            <div className="grid grid-cols-[minmax(76px,1fr)_64px_64px_76px] sm:grid-cols-[1fr_76px_76px_88px] gap-1.5 items-center text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               <div />
               <div className="text-center">Paletes</div>
               <div className="text-center">Fardos</div>
@@ -348,11 +348,11 @@ export function ProductCard({
 
             <div className="grid grid-cols-[minmax(76px,1fr)_64px_64px_76px] sm:grid-cols-[1fr_76px_76px_88px] gap-1.5 items-center">
               <div className="pr-1">
-                <div className="text-[12.5px] font-bold text-[#14213D] dark:text-[#E8EDF8] leading-tight">
+                <div className="text-[12.5px] font-bold text-slate-900 dark:text-slate-50 leading-tight">
                   Estoque físico
                 </div>
                 {item.estoqueFisico.updatedAt && (
-                  <div className="text-[11px] text-[#52607A] dark:text-[#98A6C3] tabular-nums leading-tight mt-0.5">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums leading-tight mt-0.5">
                     {formatTimeBR(item.estoqueFisico.updatedAt)}
                   </div>
                 )}
@@ -384,18 +384,18 @@ export function ProductCard({
                 className={inputBaseClass}
               />
 
-              <div className="text-[15px] font-bold text-center text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+              <div className="text-[15px] font-bold text-center text-slate-900 dark:text-slate-50 tabular-nums">
                 {formatNumberBR(totals.estoqueFisicoInicialFardos)}
               </div>
             </div>
 
             <div className="grid grid-cols-[minmax(76px,1fr)_64px_64px_76px] sm:grid-cols-[1fr_76px_76px_88px] gap-1.5 items-center">
-              <div className="pr-1 pl-2 border-l-2 border-[#E08A00]/65">
-                <div className="text-[12px] font-bold text-[#E08A00] dark:text-[#F5A82E] leading-tight">
-                  Avarias
+              <div className="pr-1">
+                <div className="text-[12px] font-bold text-amber-700 dark:text-amber-400 leading-tight">
+                  Avarias (físico)
                 </div>
                 {item.avariasFisico?.updatedAt && (
-                  <div className="text-[10.5px] text-[#52607A] dark:text-[#98A6C3] tabular-nums leading-tight mt-0.5">
+                  <div className="text-[10.5px] text-slate-500 dark:text-slate-400 tabular-nums leading-tight mt-0.5">
                     {formatTimeBR(item.avariasFisico.updatedAt)}
                   </div>
                 )}
@@ -435,18 +435,18 @@ export function ProductCard({
                 className={inputBaseClass}
               />
 
-              <div className="text-[15px] font-bold text-center text-[#E08A00] dark:text-[#F5A82E] tabular-nums">
+              <div className="text-[15px] font-bold text-center text-amber-700 dark:text-amber-400 tabular-nums">
                 {formatNumberBR(totals.avariasFisicoFardos)}
               </div>
             </div>
 
             <div className="grid grid-cols-[minmax(76px,1fr)_64px_64px_76px] sm:grid-cols-[1fr_76px_76px_88px] gap-1.5 items-center">
               <div className="pr-1">
-                <div className="text-[12.5px] font-bold text-[#14213D] dark:text-[#E8EDF8] leading-tight">
+                <div className="text-[12.5px] font-bold text-slate-900 dark:text-slate-50 leading-tight">
                   Estoque SAP
                 </div>
                 {item.estoqueSap.updatedAt && (
-                  <div className="text-[11px] text-[#52607A] dark:text-[#98A6C3] tabular-nums leading-tight mt-0.5">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums leading-tight mt-0.5">
                     {formatTimeBR(item.estoqueSap.updatedAt)}
                   </div>
                 )}
@@ -478,24 +478,24 @@ export function ProductCard({
                 className={inputBaseClass}
               />
 
-              <div className="text-[15px] font-bold text-center text-[#14213D] dark:text-[#E8EDF8] tabular-nums">
+              <div className="text-[15px] font-bold text-center text-slate-900 dark:text-slate-50 tabular-nums">
                 {formatNumberBR(totals.estoqueSapFardos)}
               </div>
             </div>
 
             {/* Controle explícito: somar físico ao Estoque SAP completo? */}
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <span className="text-[11.5px] font-medium text-[#52607A] dark:text-[#98A6C3]">
+            <div className="flex items-center justify-between gap-2 pt-1.5">
+              <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
                 Somar físico ao Estoque SAP?
               </span>
-              <div className="inline-flex rounded-[8px] p-0.5 bg-[#F3F5F9] dark:bg-[#0F1524] border border-[#DDE3EE] dark:border-[#2A3654] shrink-0">
+              <div className="inline-flex rounded-lg p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0">
                 <button
                   type="button"
                   onClick={() => onToggleSomarAoSap(product.codigo, false)}
-                  className={`min-h-[28px] px-2.5 rounded-[6px] text-[11.5px] font-semibold transition-colors whitespace-nowrap ${
+                  className={`min-h-[28px] px-2.5 rounded-md text-[11.5px] font-semibold transition-colors whitespace-nowrap ${
                     !item.somarAoSap
-                      ? 'bg-[#1B2A4E] text-white'
-                      : 'text-[#52607A] dark:text-[#98A6C3]'
+                      ? 'bg-slate-900 dark:bg-blue-700 text-white'
+                      : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
                   Não
@@ -503,10 +503,10 @@ export function ProductCard({
                 <button
                   type="button"
                   onClick={() => onToggleSomarAoSap(product.codigo, true)}
-                  className={`min-h-[28px] px-2.5 rounded-[6px] text-[11.5px] font-semibold transition-colors whitespace-nowrap ${
+                  className={`min-h-[28px] px-2.5 rounded-md text-[11.5px] font-semibold transition-colors whitespace-nowrap ${
                     item.somarAoSap
-                      ? 'bg-[#1E8E4E] text-white'
-                      : 'text-[#52607A] dark:text-[#98A6C3]'
+                      ? 'bg-emerald-600 text-white'
+                      : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
                   Sim
@@ -517,9 +517,9 @@ export function ProductCard({
 
           {/* 4. Bloco NOVO MOVIMENTO */}
           <div
-            className={`rounded-[12px] border p-2.5 space-y-2.5 transition-colors ${activeStyle.borderClass} ${activeStyle.bgTint}`}
+            className={`rounded-xl border p-2.5 space-y-2.5 transition-colors ${activeStyle.borderClass} ${activeStyle.bgTint}`}
           >
-            <div className="text-[12px] font-semibold text-[#14213D] dark:text-[#E8EDF8]">
+            <div className="text-[12px] font-bold text-slate-800 dark:text-slate-100">
               {draft.editingId ? 'Editando movimento' : 'Novo movimento'}
             </div>
 
@@ -541,10 +541,10 @@ export function ProductCard({
                         tipo,
                       })
                     }
-                    className={`relative overflow-hidden min-h-[40px] px-1.5 rounded-[10px] border text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                    className={`relative overflow-hidden min-h-[40px] px-1.5 rounded-xl border text-[13px] font-semibold whitespace-nowrap transition-colors ${
                       isSelected
-                        ? 'border-transparent text-white'
-                        : 'bg-white dark:bg-[#192238] border-[#DDE3EE] dark:border-[#2A3654] text-[#52607A] dark:text-[#C0CBE0]'
+                        ? 'border-transparent text-white shadow-xs'
+                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                     }`}
                   >
                     {isSelected && (
@@ -552,7 +552,7 @@ export function ProductCard({
                         layoutId={`mov-type-pill-${product.codigo}`}
                         transition={{ type: 'spring', stiffness: 520, damping: 34 }}
                         style={{ backgroundColor: style.color }}
-                        className="absolute inset-0 rounded-[9px]"
+                        className="absolute inset-0 rounded-[11px]"
                       />
                     )}
                     <span className="relative z-10">{label}</span>
@@ -565,7 +565,7 @@ export function ProductCard({
               <div>
                 <label
                   htmlFor={`mov-pal-${product.codigo}`}
-                  className="block text-[11px] font-medium text-[#52607A] dark:text-[#98A6C3] text-center mb-1"
+                  className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 text-center mb-1"
                 >
                   Paletes
                 </label>
@@ -582,14 +582,14 @@ export function ProductCard({
                       paletes: sanitizeIntegerInput(e.target.value),
                     })
                   }
-                  className={inputBaseClass}
+                  className="w-full h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 text-[16px] font-semibold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor={`mov-fd-${product.codigo}`}
-                  className="block text-[11px] font-medium text-[#52607A] dark:text-[#98A6C3] text-center mb-1"
+                  className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 text-center mb-1"
                 >
                   Fardos
                 </label>
@@ -605,7 +605,7 @@ export function ProductCard({
                       fardos: sanitizeIntegerInput(e.target.value),
                     })
                   }
-                  className={inputBaseClass}
+                  className="w-full h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 text-[16px] font-semibold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
 
@@ -616,15 +616,15 @@ export function ProductCard({
                 whileTap={{ scale: 0.92 }}
                 animate={{
                   x: isShaking ? [0, -7, 7, -5, 5, -2, 0] : 0,
-                  backgroundColor: launchPulse === 'saved' ? '#14663A' : activeStyle.color,
+                  backgroundColor: launchPulse === 'saved' ? '#047857' : activeStyle.color,
                   boxShadow:
                     hasPendingDraft && launchPulse !== 'saved'
                       ? [
-                          '0 0 0 0 rgba(224, 138, 0, 0)',
-                          '0 0 0 4px rgba(224, 138, 0, 0.34)',
-                          '0 0 0 0 rgba(224, 138, 0, 0)',
+                          '0 0 0 0 rgba(217, 119, 6, 0)',
+                          '0 0 0 4px rgba(217, 119, 6, 0.32)',
+                          '0 0 0 0 rgba(217, 119, 6, 0)',
                         ]
-                      : '0 2px 6px rgba(20, 33, 61, 0.14)',
+                      : '0 2px 6px rgba(15, 23, 42, 0.14)',
                 }}
                 transition={{
                   x: { duration: 0.36, ease: 'easeInOut' },
@@ -634,7 +634,7 @@ export function ProductCard({
                       ? { duration: 1.4, repeat: Infinity, ease: 'easeInOut' }
                       : { duration: 0.2 },
                 }}
-                className="relative overflow-hidden h-[40px] px-2 rounded-[10px] text-white text-[12.5px] font-semibold leading-tight flex items-center justify-center gap-1"
+                className="relative overflow-hidden h-[40px] px-2 rounded-xl text-white text-[12.5px] font-semibold leading-tight flex items-center justify-center gap-1"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {launchPulse === 'saved' ? (
@@ -671,7 +671,7 @@ export function ProductCard({
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.18 }}
-                  className="overflow-hidden text-[11.5px] font-semibold text-[#E08A00] dark:text-[#F5A82E]"
+                  className="overflow-hidden text-[11.5px] font-semibold text-amber-700 dark:text-amber-400"
                 >
                   ⚠ Valor digitado ainda não foi lançado. Toque em{' '}
                   {draft.editingId ? 'Salvar' : activeStyle.launchLabel}.
@@ -684,7 +684,7 @@ export function ProductCard({
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={handleCancelEdit}
-                className="w-full min-h-[38px] rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#192238] text-[#52607A] dark:text-[#C0CBE0] text-[13px] font-semibold"
+                className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 text-[13px] font-semibold"
               >
                 Cancelar edição
               </motion.button>
@@ -698,12 +698,12 @@ export function ProductCard({
                 scale: lastLaunchedType === 'entrada' ? [1, 1.07, 1] : 1,
               }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="rounded-[10px] border border-[#1E8E4E]/30 bg-[#1E8E4E]/[0.06] dark:bg-[#1E8E4E]/15 px-2 py-1.5 text-center"
+              className="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 px-2 py-1.5 text-center"
             >
-              <div className="text-[11px] font-semibold text-[#1E8E4E] dark:text-[#45C279]">
+              <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                 Entradas
               </div>
-              <div className="text-[15px] font-bold text-[#1E8E4E] dark:text-[#45C279] tabular-nums">
+              <div className="text-[15px] font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
                 {formatNumberBR(totals.entradasFardos)}
               </div>
             </motion.div>
@@ -713,12 +713,12 @@ export function ProductCard({
                 scale: lastLaunchedType === 'saida' ? [1, 1.07, 1] : 1,
               }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="rounded-[10px] border border-[#D33F3F]/30 bg-[#D33F3F]/[0.06] dark:bg-[#D33F3F]/15 px-2 py-1.5 text-center"
+              className="rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30 px-2 py-1.5 text-center"
             >
-              <div className="text-[11px] font-semibold text-[#D33F3F] dark:text-[#F06B6B]">
+              <div className="text-[11px] font-semibold text-red-700 dark:text-red-400">
                 Saídas
               </div>
-              <div className="text-[15px] font-bold text-[#D33F3F] dark:text-[#F06B6B] tabular-nums">
+              <div className="text-[15px] font-bold text-red-700 dark:text-red-400 tabular-nums">
                 {formatNumberBR(totals.saidasFardos)}
               </div>
             </motion.div>
@@ -728,12 +728,12 @@ export function ProductCard({
                 scale: lastLaunchedType === 'avaria' ? [1, 1.07, 1] : 1,
               }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="rounded-[10px] border border-[#E08A00]/30 bg-[#E08A00]/[0.06] dark:bg-[#E08A00]/15 px-2 py-1.5 text-center"
+              className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 px-2 py-1.5 text-center"
             >
-              <div className="text-[11px] font-semibold text-[#E08A00] dark:text-[#F5A82E]">
+              <div className="text-[11px] font-semibold text-amber-700 dark:text-amber-400">
                 Avarias
               </div>
-              <div className="text-[15px] font-bold text-[#E08A00] dark:text-[#F5A82E] tabular-nums">
+              <div className="text-[15px] font-bold text-amber-700 dark:text-amber-400 tabular-nums">
                 {formatNumberBR(totals.avariasMovFardos)}
               </div>
             </motion.div>
@@ -741,102 +741,112 @@ export function ProductCard({
 
           {/* 6. Linha Total (fardos) em destaque + Saldo com avarias */}
           <div className="space-y-1">
-            <div className="rounded-[10px] bg-[#F3F5F9] dark:bg-[#131B2E] px-3 py-2.5 flex items-center justify-between gap-2">
-              <span className="text-[14px] font-bold text-[#14213D] dark:text-[#E8EDF8]">
-                {item.somarAoSap ? 'Total (Físico + SAP)' : 'Estoque físico total (fardos)'}
+            <div className="rounded-xl bg-slate-100/90 dark:bg-slate-800/75 px-3 py-2.5 flex items-center justify-between gap-2">
+              <span className="text-[13.5px] font-bold text-slate-900 dark:text-slate-50">
+                {item.somarAoSap ? 'Total (Físico + SAP)' : 'Físico contado (fardos)'}
               </span>
-              <span className="text-[22px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums leading-none">
+              <span className="text-[22px] font-bold text-slate-900 dark:text-slate-50 tabular-nums leading-none">
                 {formatNumberBR(totals.totalFardos)}
               </span>
             </div>
 
-            <div className="text-[11.5px] text-[#52607A] dark:text-[#98A6C3] text-center tabular-nums">
+            <div className="text-[11.5px] text-slate-500 dark:text-slate-400 text-center tabular-nums">
               {item.somarAoSap
-                ? `Físico: ${formatNumberBR(totals.estoqueFisicoTotalFardos)} · Estoque SAP: ${formatNumberBR(totals.estoqueSapFardos)} (somado)`
-                : `Físico s/ perda: ${formatNumberBR(totals.fisicoComAvariasFardos)} · Avarias: −${formatNumberBR(totals.avariasFardos)} · SAP: ${formatNumberBR(totals.estoqueSapFardos)}`}
+                ? `Físico contado: ${formatNumberBR(totals.estoqueFisicoTotalFardos)} · Estoque SAP: ${formatNumberBR(totals.estoqueSapFardos)} (somado)`
+                : `Contado: ${formatNumberBR(totals.estoqueFisicoTotalFardos)} · Avarias: ${formatNumberBR(totals.avariasFardos)} · SAP: ${formatNumberBR(totals.estoqueSapFardos)}`}
             </div>
           </div>
 
           {/* Bloco: Falta / diferença entre estoque físico e Estoque SAP */}
           {!item.somarAoSap && totals.estoqueSapFardos > 0 && (
             <div
-              className={`rounded-[12px] border p-2.5 space-y-2 ${
+              className={`rounded-xl border p-2.5 space-y-2 ${
                 totals.faltaSapFardos > 0
-                  ? 'border-[#E08A00]/45 bg-[#FFF7E6] dark:bg-[#2A2111] dark:border-[#E08A00]/50'
-                  : 'border-[#1E8E4E]/40 bg-[#EAF8F0] dark:bg-[#11271C] dark:border-[#1E8E4E]/50'
+                  ? 'border-amber-300/80 bg-amber-50/70 dark:bg-amber-950/30 dark:border-amber-800/70'
+                  : 'border-emerald-300/80 bg-emerald-50/70 dark:bg-emerald-950/30 dark:border-emerald-800/70'
               }`}
             >
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span
                   className={`text-[11.5px] font-bold uppercase tracking-wide ${
                     totals.faltaSapFardos > 0
-                      ? 'text-[#8A5A00] dark:text-[#F5B942]'
-                      : 'text-[#14663A] dark:text-[#5AD48E]'
+                      ? 'text-amber-800 dark:text-amber-300'
+                      : 'text-emerald-800 dark:text-emerald-300'
                   }`}
                 >
                   {totals.faltaSapFardos > 0
-                    ? 'Falta para completar o Estoque SAP'
-                    : 'Estoque SAP completo'}
+                    ? 'Falta não explicada (SAP)'
+                    : totals.excedenteSapFardos > 0
+                      ? 'Sobra sobre o Estoque SAP'
+                      : 'Estoque SAP completo'}
                 </span>
                 <span
                   className={`text-[11px] font-semibold tabular-nums ${
                     totals.diferencaFisicoSap < 0
-                      ? 'text-[#A02323] dark:text-[#F57C7C]'
-                      : 'text-[#14663A] dark:text-[#5AD48E]'
+                      ? 'text-red-700 dark:text-red-400'
+                      : 'text-emerald-700 dark:text-emerald-400'
                   }`}
                 >
-                  Diferença: {totals.diferencaFisicoSap > 0 ? '+' : ''}
+                  Diferença pendente: {totals.diferencaFisicoSap > 0 ? '+' : ''}
                   {formatNumberBR(totals.diferencaFisicoSap)} fd
                 </span>
               </div>
 
+              {(totals.avariasFardos > 0 || totals.excedenteSapFardos > 0) && (
+                <div className="text-[10.5px] font-medium text-slate-600 dark:text-slate-300 tabular-nums">
+                  Falta inicial: {formatNumberBR(totals.faltaInicialFardos)} fd · Avarias:{' '}
+                  {formatNumberBR(totals.avariasFardos)} fd · Sobra:{' '}
+                  {formatNumberBR(totals.excedenteSapFardos)} fd
+                </div>
+              )}
+
               <div className="grid grid-cols-4 gap-1.5 text-center">
-                <div className="rounded-[8px] bg-white/85 dark:bg-[#0F1524]/70 px-1 py-1.5">
-                  <div className="text-[10px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+                <div className="rounded-lg bg-white/90 dark:bg-slate-900/80 px-1 py-1.5">
+                  <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                     Paletes
                   </div>
-                  <div className="text-[15px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums leading-tight mt-0.5">
+                  <div className="text-[15px] font-bold text-slate-900 dark:text-slate-50 tabular-nums leading-tight mt-0.5">
                     {formatNumberBR(totals.faltaPaletes.necessarios)}
                   </div>
-                  <div className="text-[9.5px] text-[#52607A] dark:text-[#98A6C3] tabular-nums">
+                  <div className="text-[9.5px] text-slate-500 dark:text-slate-400 tabular-nums">
                     {totals.faltaPaletes.restantes > 0
                       ? `${totals.faltaPaletes.completos}c + ${totals.faltaPaletes.restantes}fd`
                       : 'completos'}
                   </div>
                 </div>
 
-                <div className="rounded-[8px] bg-white/85 dark:bg-[#0F1524]/70 px-1 py-1.5">
-                  <div className="text-[10px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+                <div className="rounded-lg bg-white/90 dark:bg-slate-900/80 px-1 py-1.5">
+                  <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                     Fardos
                   </div>
-                  <div className="text-[15px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums leading-tight mt-0.5">
+                  <div className="text-[15px] font-bold text-slate-900 dark:text-slate-50 tabular-nums leading-tight mt-0.5">
                     {formatNumberBR(totals.faltaSapFardos)}
                   </div>
-                  <div className="text-[9.5px] text-[#52607A] dark:text-[#98A6C3]">
+                  <div className="text-[9.5px] text-slate-500 dark:text-slate-400">
                     faltantes
                   </div>
                 </div>
 
-                <div className="rounded-[8px] bg-white/85 dark:bg-[#0F1524]/70 px-1 py-1.5">
-                  <div className="text-[10px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+                <div className="rounded-lg bg-white/90 dark:bg-slate-900/80 px-1 py-1.5">
+                  <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                     Carretas
                   </div>
-                  <div className="text-[15px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums leading-tight mt-0.5">
+                  <div className="text-[15px] font-bold text-slate-900 dark:text-slate-50 tabular-nums leading-tight mt-0.5">
                     {formatNumberBR(totals.faltaFrota.carretas)}
                   </div>
-                  <div className="text-[9.5px] text-[#52607A] dark:text-[#98A6C3] tabular-nums">
+                  <div className="text-[9.5px] text-slate-500 dark:text-slate-400 tabular-nums">
                     {loadsConfig.carretaPaletes} pal
                   </div>
                 </div>
 
-                <div className="rounded-[8px] bg-white/85 dark:bg-[#0F1524]/70 px-1 py-1.5">
-                  <div className="text-[10px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+                <div className="rounded-lg bg-white/90 dark:bg-slate-900/80 px-1 py-1.5">
+                  <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                     TRUKs
                   </div>
-                  <div className="text-[15px] font-bold text-[#14213D] dark:text-[#E8EDF8] tabular-nums leading-tight mt-0.5">
+                  <div className="text-[15px] font-bold text-slate-900 dark:text-slate-50 tabular-nums leading-tight mt-0.5">
                     {formatNumberBR(totals.faltaFrota.truks)}
                   </div>
-                  <div className="text-[9.5px] text-[#52607A] dark:text-[#98A6C3] tabular-nums">
+                  <div className="text-[9.5px] text-slate-500 dark:text-slate-400 tabular-nums">
                     {loadsConfig.trukPaletes} pal
                   </div>
                 </div>
@@ -846,16 +856,16 @@ export function ProductCard({
 
           {/* 7. Seção Movimentos do dia */}
           <div className="space-y-1.5 pt-0.5">
-            <div className="text-[12px] font-semibold text-[#52607A] dark:text-[#98A6C3]">
+            <div className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">
               Movimentos do dia
             </div>
 
             {orderedMovements.length === 0 ? (
-              <div className="text-[12.5px] text-[#7A87A0] dark:text-[#7D8BA8] py-1">
+              <div className="text-[12.5px] text-slate-400 dark:text-slate-500 py-1">
                 Nenhum movimento lançado
               </div>
             ) : (
-              <ul className="divide-y divide-[#EDF1F7] dark:divide-[#24304C]">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800">
                 <AnimatePresence initial={false}>
                   {orderedMovements.map((mov) => {
                     const movBales = calcBales(mov.paletes, mov.fardos, totals.fardosPorPalete);
@@ -873,18 +883,18 @@ export function ProductCard({
                         transition={{ type: 'spring', stiffness: 420, damping: 30 }}
                         className={`py-1.5 flex items-center justify-between gap-1.5 text-[12.5px] ${
                           isBeingEdited
-                            ? 'bg-[#1B2A4E]/[0.05] dark:bg-white/[0.05] -mx-1.5 px-1.5 rounded-[8px]'
+                            ? 'bg-blue-50/70 dark:bg-blue-950/30 -mx-1.5 px-1.5 rounded-lg'
                             : ''
                         }`}
                       >
                         <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                          <span className="text-[11.5px] text-[#52607A] dark:text-[#98A6C3] tabular-nums shrink-0">
+                          <span className="text-[11.5px] text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
                             {formatTimeBR(mov.timestamp)}
                           </span>
                           <span className={`font-semibold shrink-0 ${style.textClass}`}>
                             {getMovementLabel(mov.tipo)}
                           </span>
-                          <span className="text-[#14213D] dark:text-[#E8EDF8] tabular-nums whitespace-nowrap">
+                          <span className="text-slate-900 dark:text-slate-50 tabular-nums whitespace-nowrap">
                             {mov.paletes} pal + {mov.fardos} fd ={' '}
                             <strong className="font-bold">{formatNumberBR(movBales)}</strong>
                           </span>
@@ -895,7 +905,7 @@ export function ProductCard({
                             type="button"
                             onClick={() => handleStartEdit(mov)}
                             aria-label="Editar movimento"
-                            className="min-h-[34px] min-w-[34px] px-2 rounded-[8px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] text-[14px] flex items-center justify-center active:scale-95 transition-transform"
+                            className="min-h-[34px] min-w-[34px] px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-[14px] flex items-center justify-center active:scale-95 transition-transform"
                           >
                             ✎
                           </button>
@@ -904,10 +914,10 @@ export function ProductCard({
                             type="button"
                             onClick={() => handleDeleteClick(mov.id)}
                             aria-label={isConfirmingDelete ? 'Confirmar exclusão' : 'Excluir movimento'}
-                            className={`min-h-[34px] px-2 rounded-[8px] text-[12px] font-semibold flex items-center justify-center transition-colors whitespace-nowrap ${
+                            className={`min-h-[34px] px-2 rounded-lg text-[12px] font-semibold flex items-center justify-center transition-colors whitespace-nowrap ${
                               isConfirmingDelete
-                                ? 'bg-[#D33F3F] text-white border border-[#D33F3F]'
-                                : 'min-w-[34px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#0F1524] text-[#52607A] dark:text-[#98A6C3] text-[13px]'
+                                ? 'bg-red-600 text-white border border-red-600'
+                                : 'min-w-[34px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 text-[13px]'
                             }`}
                           >
                             {isConfirmingDelete ? 'Confirmar?' : '✕'}
@@ -922,7 +932,7 @@ export function ProductCard({
           </div>
 
           {/* 8. Rodapé do card */}
-          <div className="pt-1 border-t border-[#EDF1F7] dark:border-[#24304C] text-right text-[11px] text-[#7A87A0] dark:text-[#7D8BA8] tabular-nums">
+          <div className="pt-1.5 border-t border-slate-100 dark:border-slate-800 text-right text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
             {item.lastModifiedAt
               ? `Última alteração: ${formatDateTimeBR(item.lastModifiedAt)}`
               : 'Sem lançamentos'}

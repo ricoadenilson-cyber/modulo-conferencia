@@ -62,16 +62,16 @@ export function NewProductModal({
       aria-modal="true"
       aria-label="Novo produto"
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[420px] bg-white dark:bg-[#192238] text-[#14213D] dark:text-[#E8EDF8] border border-[#DDE3EE] dark:border-[#2A3654] rounded-[16px] p-4 space-y-3 shadow-xl"
+        className="w-full max-w-[420px] bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 shadow-2xl"
       >
-        <h2 className="text-[17px] font-bold">Novo produto</h2>
+        <h2 className="text-[17px] font-bold tracking-tight">Novo produto</h2>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+          <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Código
           </span>
           <input
@@ -81,12 +81,12 @@ export function NewProductModal({
             value={codigo}
             onChange={(e) => setCodigo(e.target.value)}
             placeholder="Ex.: 59160"
-            className="w-full h-[44px] px-3 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[16px] text-[#14213D] dark:text-[#E8EDF8] focus:outline-none focus:ring-2 focus:ring-[#1B2A4E]"
+            className="w-full h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[16px] text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
         </label>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+          <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Descrição
           </span>
           <input
@@ -95,12 +95,12 @@ export function NewProductModal({
             value={descricao}
             onChange={(e) => setDescricao(e.target.value)}
             placeholder="Ex.: FT FINNA ESPECIAL 5KG"
-            className="w-full h-[44px] px-3 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[16px] text-[#14213D] dark:text-[#E8EDF8] focus:outline-none focus:ring-2 focus:ring-[#1B2A4E]"
+            className="w-full h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[16px] text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
         </label>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold uppercase text-[#52607A] dark:text-[#98A6C3]">
+          <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Fardos por palete
           </span>
           <input
@@ -110,26 +110,26 @@ export function NewProductModal({
             value={fardosPorPalete}
             onChange={(e) => setFardosPorPalete(sanitizeIntegerInput(e.target.value))}
             placeholder="Ex.: 42"
-            className="w-full h-[44px] px-3 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[16px] text-center font-semibold text-[#14213D] dark:text-[#E8EDF8] focus:outline-none focus:ring-2 focus:ring-[#1B2A4E]"
+            className="w-full h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[16px] text-center font-semibold text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
         </label>
 
         {error !== '' && (
-          <div className="text-[12px] font-medium text-[#D33F3F]">{error}</div>
+          <div className="text-[12px] font-medium text-red-600 dark:text-red-400">{error}</div>
         )}
 
         <div className="grid grid-cols-2 gap-2 pt-1">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#0F1524] text-[#52607A] dark:text-[#C0CBE0] text-[14px] font-semibold"
+            className="min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[14px] font-semibold transition-colors"
           >
             Cancelar
           </button>
           <button
             type="button"
             onClick={handleSubmit}
-            className="min-h-[44px] rounded-[10px] bg-[#1B2A4E] dark:bg-[#253B6E] text-white text-[14px] font-semibold"
+            className="min-h-[44px] rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-[14px] font-semibold transition-colors shadow-xs"
           >
             Cadastrar
           </button>

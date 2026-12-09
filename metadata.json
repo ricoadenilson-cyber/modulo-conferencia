@@ -1,6 +1,8 @@
 {
-  "name": "Módulo de Conferência",
+  "name": "Remix Módulo de Conferência",
   "description": "Aplicativo mobile-first para conferência diária de estoque em fardos.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

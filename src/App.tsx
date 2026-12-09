@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AtualizadoTab } from './components/AtualizadoTab';
 import { Header } from './components/Header';
 import { LoadsTab } from './components/LoadsTab';
 import { NewProductModal } from './components/NewProductModal';
@@ -487,7 +488,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F3F5F9] dark:bg-[#0F1524] text-[#14213D] dark:text-[#E8EDF8] pb-[max(28px,env(safe-area-inset-bottom))]">
+    <div className="min-h-dvh bg-[#F1F5F9] dark:bg-[#0B1120] text-slate-900 dark:text-slate-50 pb-[max(28px,env(safe-area-inset-bottom))]">
       <Header
         activeTab={activeTab}
         onTabChange={(tab) => {
@@ -515,7 +516,7 @@ export default function App() {
             />
 
             {filteredProducts.length === 0 ? (
-              <div className="bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654] rounded-[14px] py-10 px-4 text-center text-[14px] font-medium text-[#52607A] dark:text-[#98A6C3]">
+              <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl py-10 px-4 text-center text-[14px] font-medium text-slate-500 dark:text-slate-400 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
                 Nenhum item encontrado
               </div>
             ) : (
@@ -553,6 +554,23 @@ export default function App() {
               </div>
             )}
           </>
+        ) : activeTab === 'atualizado' ? (
+          <AtualizadoTab
+            products={products}
+            items={items}
+            loadsConfig={loadsConfig}
+            photos={photos}
+            onGoToProduct={(codigo) => {
+              setSearchQuery('');
+              setActiveTab('conferencia');
+              window.setTimeout(() => {
+                document.getElementById(`card-${codigo}`)?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'center',
+                });
+              }, 80);
+            }}
+          />
         ) : (
           <LoadsTab
             products={products}
@@ -584,7 +602,7 @@ export default function App() {
       {toastMessage && (
         <div
           role="status"
-          className="fixed left-1/2 -translate-x-1/2 bottom-[max(20px,env(safe-area-inset-bottom))] z-50 bg-[#1B2A4E] text-white text-[13px] font-medium px-4 py-2.5 rounded-[12px] shadow-xl max-w-[90%] text-center"
+          className="fixed left-1/2 -translate-x-1/2 bottom-[max(20px,env(safe-area-inset-bottom))] z-50 bg-[#0F172A] border border-slate-700 text-white text-[13px] font-medium px-4 py-2.5 rounded-xl shadow-2xl max-w-[90%] text-center"
         >
           {toastMessage}
         </div>

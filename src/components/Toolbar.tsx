@@ -77,11 +77,14 @@ export function Toolbar({
   };
 
   return (
-    <section aria-label="Barra de ferramentas" className="space-y-2">
+    <section
+      aria-label="Barra de ferramentas"
+      className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2"
+    >
       <div className="relative">
         <Search
           size={18}
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#52607A] dark:text-[#98A6C3] pointer-events-none"
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none"
         />
         <input
           type="text"
@@ -89,14 +92,14 @@ export function Toolbar({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Buscar por código ou descrição"
           aria-label="Buscar por código ou descrição"
-          className="w-full h-[46px] pl-10 pr-10 rounded-[10px] bg-white dark:bg-[#192238] border border-[#DDE3EE] dark:border-[#2A3654] text-[16px] text-[#14213D] dark:text-[#E8EDF8] placeholder:text-[#7A87A0] dark:placeholder:text-[#7D8BA8] focus:outline-none focus:ring-2 focus:ring-[#1B2A4E] dark:focus:ring-[#4A68B0]"
+          className="w-full h-[44px] pl-10 pr-10 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[15px] text-slate-900 dark:text-slate-50 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-900 transition-colors"
         />
         {searchQuery !== '' && (
           <button
             type="button"
             onClick={() => onSearchChange('')}
             aria-label="Limpar busca"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-[8px] text-[#52607A] dark:text-[#98A6C3] hover:bg-[#F3F5F9] dark:hover:bg-[#232F4D]"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800"
           >
             <X size={18} />
           </button>
@@ -107,16 +110,16 @@ export function Toolbar({
         <button
           type="button"
           onClick={handleCopyClick}
-          className="min-h-[44px] px-2.5 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#192238] text-[#14213D] dark:text-[#E8EDF8] text-[14px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform whitespace-nowrap"
+          className="min-h-[42px] px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[13.5px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all whitespace-nowrap"
         >
           {copied ? (
             <>
-              <Check size={16} className="text-[#1E8E4E] shrink-0" />
-              <span className="text-[#1E8E4E]">Copiado!</span>
+              <Check size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span className="text-emerald-700 dark:text-emerald-400">Copiado!</span>
             </>
           ) : (
             <>
-              <Copy size={16} className="shrink-0" />
+              <Copy size={15} className="text-slate-500 dark:text-slate-400 shrink-0" />
               <span>Copiar</span>
             </>
           )}
@@ -126,7 +129,7 @@ export function Toolbar({
           type="button"
           onClick={handleDownloadClick}
           disabled={isDownloading}
-          className="min-h-[44px] px-2.5 rounded-[10px] bg-[#1B2A4E] dark:bg-[#253B6E] text-white text-[14px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform whitespace-nowrap disabled:opacity-75"
+          className="min-h-[42px] px-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-[13.5px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all shadow-xs whitespace-nowrap disabled:opacity-75"
         >
           {downloaded ? (
             <>
@@ -135,7 +138,7 @@ export function Toolbar({
             </>
           ) : (
             <>
-              <Download size={16} className="shrink-0" />
+              <Download size={15} className="shrink-0" />
               <span>Baixar</span>
             </>
           )}
@@ -144,13 +147,13 @@ export function Toolbar({
         <button
           type="button"
           onClick={handleResetClick}
-          className={`min-h-[44px] px-2.5 rounded-[10px] text-[14px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-colors whitespace-nowrap ${
+          className={`min-h-[42px] px-2.5 rounded-xl text-[13.5px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all whitespace-nowrap ${
             confirmReset
-              ? 'bg-[#D33F3F] text-white border border-[#D33F3F]'
-              : 'bg-white dark:bg-[#192238] text-[#14213D] dark:text-[#E8EDF8] border border-[#DDE3EE] dark:border-[#2A3654]'
+              ? 'bg-red-600 text-white border border-red-600 shadow-xs'
+              : 'bg-white dark:bg-slate-900 hover:bg-red-50/70 dark:hover:bg-red-950/30 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
           }`}
         >
-          <RotateCcw size={15} className="shrink-0" />
+          <RotateCcw size={15} className={confirmReset ? 'shrink-0' : 'shrink-0 text-slate-500 dark:text-slate-400'} />
           <span>{confirmReset ? 'Confirmar?' : 'Zerar'}</span>
         </button>
       </div>
@@ -159,19 +162,19 @@ export function Toolbar({
         <button
           type="button"
           onClick={onOpenNewProduct}
-          className="min-h-[40px] px-2.5 rounded-[10px] border border-[#DDE3EE] dark:border-[#2A3654] bg-white dark:bg-[#192238] text-[#14213D] dark:text-[#E8EDF8] text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform whitespace-nowrap"
+          className="min-h-[40px] px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all whitespace-nowrap"
         >
-          <Plus size={15} className="shrink-0" />
+          <Plus size={15} className="text-blue-700 dark:text-blue-400 shrink-0" />
           <span>Novo produto</span>
         </button>
 
         <button
           type="button"
           onClick={onToggleOrganize}
-          className={`min-h-[40px] px-2.5 rounded-[10px] border text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-colors whitespace-nowrap ${
+          className={`min-h-[40px] px-2.5 rounded-xl border text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all whitespace-nowrap ${
             isOrganizing
-              ? 'bg-[#1E8E4E] text-white border-[#1E8E4E]'
-              : 'bg-white dark:bg-[#192238] text-[#14213D] dark:text-[#E8EDF8] border-[#DDE3EE] dark:border-[#2A3654]'
+              ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-xs'
+              : 'bg-slate-50 dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
           }`}
         >
           {isOrganizing ? (
@@ -181,7 +184,7 @@ export function Toolbar({
             </>
           ) : (
             <>
-              <ArrowUpDown size={15} className="shrink-0" />
+              <ArrowUpDown size={15} className="text-slate-500 dark:text-slate-400 shrink-0" />
               <span>Organizar</span>
             </>
           )}

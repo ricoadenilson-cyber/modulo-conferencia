@@ -207,10 +207,10 @@ function exportFallbackCsv(
     [`Data: ${todayStr} • Exportado em: ${exportedAtStr} • Unidade: fardos`],
     [],
     ['RESUMO GERAL'],
-    ['Estoque físico (inicial)', String(totalFisicoInicial)],
+    ['Estoque físico (bons)', String(totalFisicoInicial)],
     ['+ Entradas', String(totalEntradas)],
     ['− Saídas', String(totalSaidas)],
-    ['Avarias', String(totalAvarias)],
+    ['Avarias identificadas (abatem falta)', String(totalAvarias)],
     ['Estoque SAP (informado)', String(totalSap)],
     ['TOTAL GERAL', String(grandTotal)],
   ];
@@ -420,10 +420,10 @@ export async function exportToExcel(
       fill?: string;
       bold?: boolean;
     }> = [
-      { label: 'Estoque físico (inicial)', value: totalFisicoInicial },
+      { label: 'Estoque físico (bons)', value: totalFisicoInicial },
       { label: '+ Entradas', value: totalEntradas, fontColor: COLOR_ENTRADA, bold: true },
       { label: '− Saídas', value: totalSaidas, fontColor: COLOR_SAIDA, bold: true },
-      { label: 'Avarias', value: totalAvarias, fontColor: COLOR_AVARIA, bold: true },
+      { label: 'Avarias identificadas (abatem falta)', value: totalAvarias, fontColor: COLOR_AVARIA, bold: true },
       { label: 'Estoque SAP (informado)', value: totalSap },
       {
         label: 'TOTAL GERAL',
@@ -767,11 +767,11 @@ export async function exportToExcel(
       'DEVOLUÇÃO',
       'FATURADO',
       'AVARIA',
-      'FÍSICO TOTAL',
+      'FÍSICO CONTADO',
       'ESTOQUE SAP',
       'SOMAR SAP',
-      'DIFERENÇA',
-      'FALTA SAP (FD)',
+      'DIF. PENDENTE',
+      'FALTA NÃO EXPL.',
       'FALTA (PAL)',
       'CARRETA / TRUK',
     ];
@@ -802,7 +802,7 @@ export async function exportToExcel(
       const state = items[product.codigo];
       if (!state) continue;
       const t = computeItemTotals(state, loadsConfig);
-      const hasComparable = t.estoqueSapFardos > 0 || t.fisicoComAvariasFardos !== 0;
+      const hasComparable = t.estoqueSapFardos > 0 || t.estoqueFisicoTotalFardos !== 0;
       const difVal = hasComparable ? t.diferencaFisicoSap : null;
 
       ws2.getRow(r2).height = 20;
@@ -941,7 +941,7 @@ export async function exportToExcel(
 
     ws2.mergeCells(r2, 1, r2, 15);
     ws2.getCell(r2, 1).value =
-      `Est. Físico + Devolução − Faturado − Avaria = Físico Total • Falta p/ SAP = (Estoque SAP − Avaria) − (Est. Físico + Devolução − Faturado), diminuindo os fardos faltantes • Carreta ${loadsConfig.carretaPaletes} pal / TRUK ${loadsConfig.trukPaletes} pal.`;
+      `Est. Físico (bons) + Devolução − Faturado = Físico Contado • Diferença inicial = Físico Contado − Estoque SAP • Falta não explicada = máx(0, Falta inicial − Avarias), sem somar avarias ao físico • Carreta ${loadsConfig.carretaPaletes} pal / TRUK ${loadsConfig.trukPaletes} pal.`;
     applyCellStyle(ws2.getCell(r2, 1), {
       horizontal: 'left',
       fontColor: COLOR_MUTED,

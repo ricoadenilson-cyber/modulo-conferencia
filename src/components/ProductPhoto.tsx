@@ -94,7 +94,7 @@ export function ProductPhoto({
           type="button"
           onClick={() => setIsModalOpen(true)}
           aria-label={`Ver foto do produto ${codigo} ${descricao}`}
-          className="w-[72px] h-[72px] shrink-0 rounded-[12px] overflow-hidden border border-[#DDE3EE] dark:border-[#2A3654] bg-[#F3F5F9] dark:bg-[#131B2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A4E] active:scale-[0.97] transition-transform"
+          className="w-[68px] h-[68px] shrink-0 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 active:scale-[0.97] transition-transform"
         >
           <img
             src={photoUrl}
@@ -108,10 +108,10 @@ export function ProductPhoto({
           onClick={handleOpenPicker}
           disabled={isProcessing}
           aria-label={`Adicionar foto do produto ${codigo} ${descricao}`}
-          className="w-[72px] h-[72px] shrink-0 rounded-[12px] border-2 border-dashed border-[#C2CCE0] dark:border-[#344366] bg-[#F3F5F9] dark:bg-[#131B2E] text-[#52607A] dark:text-[#98A6C3] flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A4E] active:scale-[0.97] transition-transform"
+          className="w-[68px] h-[68px] shrink-0 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 active:scale-[0.97] transition-all"
         >
-          <Camera size={20} />
-          <span className="text-[11px] font-medium leading-none">
+          <Camera size={19} />
+          <span className="text-[11px] font-semibold leading-none">
             {isProcessing ? '...' : 'Foto'}
           </span>
         </button>
@@ -123,7 +123,7 @@ export function ProductPhoto({
           aria-modal="true"
           aria-label={`Foto do produto ${codigo}`}
           onClick={handleCloseModal}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))]"
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))]"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -131,7 +131,7 @@ export function ProductPhoto({
           >
             <div className="text-center text-white px-2">
               <div className="text-[15px] font-bold tabular-nums">{codigo}</div>
-              <div className="text-[12px] text-white/80 whitespace-nowrap truncate max-w-[300px]">
+              <div className="text-[12px] text-slate-300 whitespace-nowrap truncate max-w-[300px]">
                 {descricao}
               </div>
             </div>
@@ -139,7 +139,7 @@ export function ProductPhoto({
             <img
               src={photoUrl}
               alt={`${codigo} ${descricao}`}
-              className="max-w-full max-h-[60vh] w-auto h-auto rounded-[14px] object-contain shadow-2xl border border-white/15 bg-black"
+              className="max-w-full max-h-[60vh] w-auto h-auto rounded-2xl object-contain shadow-2xl border border-slate-700/60 bg-black"
             />
 
             <div className="grid grid-cols-3 gap-2 w-full">
@@ -147,7 +147,7 @@ export function ProductPhoto({
                 type="button"
                 onClick={handleOpenPicker}
                 disabled={isProcessing}
-                className="min-h-[46px] px-2 rounded-[10px] bg-white text-[#14213D] text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform whitespace-nowrap"
+                className="min-h-[46px] px-2 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all whitespace-nowrap"
               >
                 <RefreshCw size={15} className="shrink-0" />
                 <span>Trocar foto</span>
@@ -156,10 +156,10 @@ export function ProductPhoto({
               <button
                 type="button"
                 onClick={handleRemoveClick}
-                className={`min-h-[46px] px-2 rounded-[10px] text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-colors whitespace-nowrap ${
+                className={`min-h-[46px] px-2 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-colors whitespace-nowrap ${
                   confirmRemove
-                    ? 'bg-[#D33F3F] text-white'
-                    : 'bg-white/15 text-white border border-white/25'
+                    ? 'bg-red-600 text-white'
+                    : 'bg-slate-800/90 hover:bg-slate-800 text-white border border-slate-700'
                 }`}
               >
                 <Trash2 size={15} className="shrink-0" />
@@ -169,7 +169,7 @@ export function ProductPhoto({
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className="min-h-[46px] px-2 rounded-[10px] bg-white/15 text-white border border-white/25 text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform whitespace-nowrap"
+                className="min-h-[46px] px-2 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-white border border-slate-700 text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all whitespace-nowrap"
               >
                 <X size={15} className="shrink-0" />
                 <span>Fechar</span>

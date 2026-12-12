@@ -390,12 +390,12 @@ export function AtualizadoTab({
       >
         <div className="space-y-3">
           {/* 3 números principais em destaque */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 min-[430px]:grid-cols-3 gap-2">
             <div className="rounded-[12px] bg-[#0F172A] dark:bg-[#1E293B] text-white p-2.5 text-center">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                 Paletes
               </div>
-              <div className="text-[28px] font-bold leading-none mt-1">
+              <div className="text-[clamp(20px,5.8vw,28px)] font-bold leading-none mt-1 break-words">
                 <AnimatedNumber value={computed.totalPaletesNecessarios} />
               </div>
               <div className="text-[11px] font-mono-num text-slate-300 mt-1">
@@ -407,7 +407,7 @@ export function AtualizadoTab({
               <div className="text-[11px] font-bold uppercase tracking-wider text-blue-100">
                 Fardos
               </div>
-              <div className="text-[28px] font-bold leading-none mt-1">
+              <div className="text-[clamp(20px,5.8vw,28px)] font-bold leading-none mt-1 break-words">
                 <AnimatedNumber value={computed.totalFardos} />
               </div>
               <div className="text-[11px] font-mono-num text-blue-100 mt-1">
@@ -415,11 +415,11 @@ export function AtualizadoTab({
               </div>
             </div>
 
-            <div className="rounded-[12px] border border-orange-300/80 dark:border-orange-800/70 bg-orange-50/80 dark:bg-orange-950/35 p-2.5 text-center">
+            <div className="col-span-2 min-[430px]:col-span-1 rounded-[12px] border border-orange-300/80 dark:border-orange-800/70 bg-orange-50/80 dark:bg-orange-950/35 p-2.5 text-center">
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-300">
                 Avarias
               </div>
-              <div className="text-[28px] font-bold leading-none mt-1 text-[#C2410C] dark:text-orange-300">
+              <div className="text-[clamp(20px,5.8vw,28px)] font-bold leading-none mt-1 text-[#C2410C] dark:text-orange-300 break-words">
                 <AnimatedNumber value={computed.totalAvariasFardos} />
               </div>
               <div className="text-[11px] font-mono-num text-[#C2410C]/85 dark:text-orange-300/85 mt-1">
@@ -430,7 +430,7 @@ export function AtualizadoTab({
 
           {/* Barra de composição empilhada do estoque */}
           <div className="rounded-[12px] border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 p-3 space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between gap-2 flex-wrap text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <span>Composição do estoque</span>
               <span className="font-mono-num">
                 {compTotal > 0 ? `${formatNumberBR(compTotal)} fd mov.` : 'Sem movimentação'}
@@ -617,7 +617,7 @@ export function AtualizadoTab({
               <motion.article
                 key={product.codigo}
                 whileTap={{ scale: 0.99 }}
-                className={`bg-white dark:bg-[#111827] border rounded-[16px] p-3.5 shadow-[var(--shadow-card)] space-y-2.5 ${
+                className={`bg-white dark:bg-[#111827] border rounded-[16px] p-3 sm:p-3.5 shadow-[var(--shadow-card)] space-y-2.5 ${
                   isZero
                     ? 'border-slate-200 dark:border-slate-800 opacity-80'
                     : isNegative
@@ -629,7 +629,7 @@ export function AtualizadoTab({
                 <button
                   type="button"
                   onClick={() => onGoToProduct(product.codigo)}
-                  className="w-full flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-[12px]"
+                  className="w-full flex items-start gap-2.5 sm:gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-[12px]"
                 >
                   {photo ? (
                     <img
@@ -644,7 +644,7 @@ export function AtualizadoTab({
                   )}
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-x-2 gap-y-0.5 flex-wrap">
                       <span className="text-[15px] font-bold font-mono-num text-slate-900 dark:text-slate-50">
                         {product.codigo}
                       </span>
@@ -654,18 +654,18 @@ export function AtualizadoTab({
                     </div>
                     <div
                       title={product.descricao}
-                      className="text-[14px] font-semibold text-slate-700 dark:text-slate-200 truncate"
+                      className="text-[13.5px] sm:text-[14px] font-semibold text-slate-700 dark:text-slate-200 leading-snug break-words"
                     >
                       {product.descricao}
                     </div>
                   </div>
 
-                  <div className="text-right shrink-0">
+                  <div className="text-right shrink-0 max-w-[44%]">
                     {isNegative ? (
                       <StatusBadge variant="erro" label={`${formatNumberBR(totals.totalFardos)} fd`} />
                     ) : (
                       <>
-                        <div className="text-[16px] font-bold font-mono-num text-slate-900 dark:text-slate-50 leading-tight">
+                        <div className="text-[14px] sm:text-[16px] font-bold font-mono-num text-slate-900 dark:text-slate-50 leading-tight break-words">
                           {formatPalShort(stockPal)}
                         </div>
                         <div className="text-[11px] font-semibold font-mono-num text-slate-500 dark:text-slate-400">

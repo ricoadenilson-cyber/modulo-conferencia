@@ -227,9 +227,9 @@ function LoadSummaryView({
           {result.rows
             .filter((r) => r.fardos > 0)
             .map((r, i) => (
-              <div key={`${r.nome}-${i}`} className="flex items-center justify-between gap-2">
-                <span className="truncate font-sans font-medium">{r.nome}</span>
-                <span className="shrink-0 font-bold text-slate-900 dark:text-slate-50">
+              <div key={`${r.nome}-${i}`} className="flex items-start justify-between gap-2 flex-wrap">
+                <span className="min-w-0 flex-1 font-sans font-medium break-words">{r.nome}</span>
+                <span className="shrink-0 font-bold text-slate-900 dark:text-slate-50 text-right">
                   {formatShortPalExpr(r.completos, r.restantes)} ({formatNumberBR(r.fardos)} fd)
                 </span>
               </div>
@@ -565,7 +565,7 @@ export function LoadsTab({
   };
 
   const inputClass =
-    'w-full min-h-[44px] rounded-[12px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 text-[16px] font-bold font-mono-num text-center focus:outline-none focus:ring-2 focus:ring-[#2563EB]';
+    'w-full min-h-[44px] px-1 rounded-[12px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 text-[15px] sm:text-[16px] font-bold font-mono-num text-center focus:outline-none focus:ring-2 focus:ring-[#2563EB]';
 
   const renderProductPicker = (
     value: { codigo: string; fardosPorPalete: number },
@@ -637,7 +637,7 @@ export function LoadsTab({
         type="button"
         whileTap={{ scale: 0.97 }}
         onClick={() => handleActionCopy(section)}
-        className="flex-1 min-h-[44px] px-3 rounded-[12px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors"
+        className="flex-1 min-h-[44px] px-2 sm:px-3 rounded-[12px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-[12.5px] sm:text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors"
       >
         {flashKey === `copy-${section}` ? (
           <>
@@ -656,7 +656,7 @@ export function LoadsTab({
         type="button"
         whileTap={{ scale: 0.97 }}
         onClick={() => handleActionWhatsApp(section)}
-        className="flex-1 min-h-[44px] px-3 rounded-[12px] bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+        className="flex-1 min-h-[44px] px-2 sm:px-3 rounded-[12px] bg-emerald-600 hover:bg-emerald-700 text-white text-[12.5px] sm:text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors shadow-xs"
       >
         <Share2 size={15} className="shrink-0" />
         <span>WhatsApp</span>
@@ -666,7 +666,7 @@ export function LoadsTab({
         type="button"
         whileTap={{ scale: 0.97 }}
         onClick={() => handleActionSave(section)}
-        className="flex-1 min-h-[44px] px-3 rounded-[12px] bg-[#2563EB] hover:bg-blue-700 text-white text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+        className="flex-1 min-h-[44px] px-2 sm:px-3 rounded-[12px] bg-[#2563EB] hover:bg-blue-700 text-white text-[12.5px] sm:text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors shadow-xs"
       >
         <Bookmark size={15} className="shrink-0" />
         <span>{flashKey === `save-${section}` ? flashLabel : 'Salvar'}</span>
@@ -694,7 +694,7 @@ export function LoadsTab({
               });
             }
           }}
-          className="flex-1 min-h-[44px] px-3 rounded-[12px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors"
+          className="flex-1 min-h-[44px] px-2 sm:px-3 rounded-[12px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[12.5px] sm:text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors"
         >
           <RotateCcw size={15} className="text-slate-500 dark:text-slate-400 shrink-0" />
           <span>Limpar</span>
@@ -766,7 +766,7 @@ export function LoadsTab({
             <button
               type="button"
               onClick={() => onChangeLoadsConfig({ ...loadsConfig, carretaPaletes: 26 })}
-              className={`min-h-[44px] rounded-[12px] text-[13px] font-bold border transition-colors ${
+              className={`min-h-[44px] px-1.5 rounded-[12px] text-[12px] sm:text-[13px] leading-tight font-bold border transition-colors ${
                 loadsConfig.carretaPaletes === 26
                   ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-xs'
                   : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -777,7 +777,7 @@ export function LoadsTab({
             <button
               type="button"
               onClick={() => onChangeLoadsConfig({ ...loadsConfig, carretaPaletes: 27 })}
-              className={`min-h-[44px] rounded-[12px] text-[13px] font-bold border transition-colors ${
+              className={`min-h-[44px] px-1.5 rounded-[12px] text-[12px] sm:text-[13px] leading-tight font-bold border transition-colors ${
                 loadsConfig.carretaPaletes === 27
                   ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-xs'
                   : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -788,7 +788,7 @@ export function LoadsTab({
             <button
               type="button"
               onClick={() => onChangeLoadsConfig({ ...loadsConfig, trukPaletes: 14 })}
-              className={`min-h-[44px] rounded-[12px] text-[13px] font-bold border transition-colors ${
+              className={`min-h-[44px] px-1.5 rounded-[12px] text-[12px] sm:text-[13px] leading-tight font-bold border transition-colors ${
                 loadsConfig.trukPaletes === 14
                   ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-xs'
                   : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -859,7 +859,7 @@ export function LoadsTab({
                   key={baseKey}
                   type="button"
                   onClick={() => onChangeLoadsConfig({ ...loadsConfig, base: baseKey })}
-                  className={`min-h-[44px] px-2 rounded-[12px] text-[13px] font-bold border transition-colors ${
+                  className={`min-h-[44px] px-2 rounded-[12px] text-[12px] sm:text-[13px] leading-tight font-bold border transition-colors ${
                     loadsConfig.base === baseKey
                       ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-xs'
                       : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -871,7 +871,7 @@ export function LoadsTab({
             </div>
           </div>
 
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
             <span className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">
               Somar físico ao SAP (todos):
             </span>
@@ -1303,11 +1303,11 @@ export function LoadsTab({
                   className="rounded-[12px] border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 p-3 space-y-2.5"
                 >
                   <div>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[15px] font-bold font-mono-num text-slate-900 dark:text-slate-50">
+                    <div className="flex items-baseline gap-x-2 gap-y-0.5 flex-wrap">
+                      <span className="text-[15px] font-bold font-mono-num text-slate-900 dark:text-slate-50 shrink-0">
                         {product.codigo}
                       </span>
-                      <span className="text-[12px] font-medium text-slate-600 dark:text-slate-300 truncate">
+                      <span className="text-[13px] font-medium text-slate-600 dark:text-slate-300 leading-snug break-words">
                         {product.descricao}
                       </span>
                     </div>
@@ -1317,7 +1317,7 @@ export function LoadsTab({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80 dark:border-slate-800">
+                  <div className="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-slate-200/80 dark:border-slate-800">
                     <span className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">
                       Somar físico ao SAP?
                     </span>
@@ -1347,8 +1347,8 @@ export function LoadsTab({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-[86px_1fr_1fr_68px] gap-1.5 items-center">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  <div className="grid grid-cols-[minmax(68px,auto)_minmax(50px,1fr)_minmax(50px,1fr)_minmax(52px,auto)] gap-1.5 items-center">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 leading-tight">
                       Est. físico
                     </span>
                     <input
@@ -1391,13 +1391,13 @@ export function LoadsTab({
                       }
                       className={inputClass}
                     />
-                    <b className="text-right text-[14px] text-slate-900 dark:text-slate-50 font-mono-num">
+                    <b className="text-right text-[13px] sm:text-[14px] text-slate-900 dark:text-slate-50 font-mono-num whitespace-nowrap">
                       {formatNumberBR(t.estoqueFisicoInicialFardos)}
                     </b>
                   </div>
 
-                  <div className="grid grid-cols-[86px_1fr_1fr_68px] gap-1.5 items-center">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
+                  <div className="grid grid-cols-[minmax(68px,auto)_minmax(50px,1fr)_minmax(50px,1fr)_minmax(52px,auto)] gap-1.5 items-center">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400 leading-tight">
                       Avarias
                     </span>
                     <input
@@ -1442,13 +1442,13 @@ export function LoadsTab({
                       }
                       className={inputClass}
                     />
-                    <b className="text-right text-[14px] text-[#C2410C] dark:text-orange-400 font-mono-num">
+                    <b className="text-right text-[13px] sm:text-[14px] text-[#C2410C] dark:text-orange-400 font-mono-num whitespace-nowrap">
                       {formatNumberBR(t.avariasFisicoFardos)}
                     </b>
                   </div>
 
-                  <div className="grid grid-cols-[86px_1fr_1fr_68px] gap-1.5 items-center">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  <div className="grid grid-cols-[minmax(68px,auto)_minmax(50px,1fr)_minmax(50px,1fr)_minmax(52px,auto)] gap-1.5 items-center">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 leading-tight">
                       Est. SAP
                     </span>
                     <input
@@ -1485,13 +1485,13 @@ export function LoadsTab({
                       }
                       className={inputClass}
                     />
-                    <b className="text-right text-[14px] text-slate-900 dark:text-slate-50 font-mono-num">
+                    <b className="text-right text-[13px] sm:text-[14px] text-slate-900 dark:text-slate-50 font-mono-num whitespace-nowrap">
                       {formatNumberBR(t.estoqueSapFardos)}
                     </b>
                   </div>
 
                   <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 space-y-1.5 text-[11px] font-mono-num">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-sans font-semibold text-slate-500 dark:text-slate-400">
                         Avaria total (fís. + lanç.)
                       </span>
@@ -1500,7 +1500,7 @@ export function LoadsTab({
                       </strong>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-sans font-semibold text-slate-500 dark:text-slate-400">
                         Entradas / Saídas
                       </span>
@@ -1515,7 +1515,7 @@ export function LoadsTab({
                       </strong>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-sans font-semibold text-slate-500 dark:text-slate-400">
                         Faturado / Devolução
                       </span>
@@ -1524,7 +1524,7 @@ export function LoadsTab({
                       </strong>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-sans font-semibold text-slate-500 dark:text-slate-400">
                         Físico contado
                       </span>
@@ -1533,7 +1533,7 @@ export function LoadsTab({
                       </strong>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 pt-0.5">
+                    <div className="flex items-center justify-between gap-2 flex-wrap pt-0.5">
                       <span className="font-sans font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                         Dif. pendente
                       </span>

@@ -177,7 +177,7 @@ export function FaturadoTab({
               <tr className="bg-[#0F172A] text-white">
                 <th
                   scope="col"
-                  className="sticky left-0 z-30 bg-[#0F172A] text-left px-3 py-3 text-[11px] font-sans font-bold uppercase tracking-wider whitespace-nowrap border-r border-slate-800 shadow-[2px_0_4px_-2px_rgba(0,0,0,0.3)]"
+                  className="sticky left-0 z-30 bg-[#0F172A] text-left px-2 sm:px-3 py-3 text-[11px] font-sans font-bold uppercase tracking-wider whitespace-nowrap border-r border-slate-800 shadow-[2px_0_4px_-2px_rgba(0,0,0,0.3)]"
                 >
                   Código
                 </th>
@@ -256,7 +256,7 @@ export function FaturadoTab({
                 return (
                   <tr key={product.codigo} className={rowBg}>
                     <td
-                      className={`sticky left-0 z-10 ${rowBg} px-3 py-2 font-bold text-slate-900 dark:text-slate-50 whitespace-nowrap border-r border-slate-200/80 dark:border-slate-800 shadow-[2px_0_4px_-2px_rgba(15,23,42,0.08)]`}
+                      className={`sticky left-0 z-10 ${rowBg} px-2 sm:px-3 py-2 text-[12.5px] sm:text-[13px] font-bold text-slate-900 dark:text-slate-50 whitespace-nowrap border-r border-slate-200/80 dark:border-slate-800 shadow-[2px_0_4px_-2px_rgba(15,23,42,0.08)]`}
                     >
                       {product.codigo}
                     </td>
@@ -328,7 +328,7 @@ export function FaturadoTab({
 
             <tfoot className="sticky bottom-0 z-20">
               <tr className="bg-slate-100 dark:bg-[#1E293B] border-t-2 border-slate-300 dark:border-slate-700 font-bold text-slate-900 dark:text-slate-50 shadow-[0_-2px_6px_rgba(15,23,42,0.08)]">
-                <td className="sticky left-0 z-30 bg-slate-100 dark:bg-[#1E293B] px-3 py-3 text-left font-sans text-[12px] uppercase tracking-wider whitespace-nowrap border-r border-slate-200 dark:border-slate-700 shadow-[2px_0_4px_-2px_rgba(15,23,42,0.08)]">
+                <td className="sticky left-0 z-30 bg-slate-100 dark:bg-[#1E293B] px-2 sm:px-3 py-3 text-left font-sans text-[12px] uppercase tracking-wider whitespace-nowrap border-r border-slate-200 dark:border-slate-700 shadow-[2px_0_4px_-2px_rgba(15,23,42,0.08)]">
                   TOTAL
                 </td>
                 <td className="px-3 py-3 text-left font-sans text-[12px] text-slate-500 dark:text-slate-400 font-medium whitespace-nowrap">

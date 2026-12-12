@@ -114,7 +114,7 @@ export function ProductPhoto({
           >
             <div className="text-center text-white px-2">
               <div className="text-[16px] font-bold font-mono-num">{codigo}</div>
-              <div className="text-[13px] text-slate-300 line-clamp-2 max-w-[320px] mt-0.5">
+              <div className="text-[13px] text-slate-300 leading-snug break-words max-w-[320px] mt-0.5">
                 {descricao}
               </div>
             </div>

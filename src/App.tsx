@@ -689,7 +689,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-dvh bg-[#F1F5F9] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-50 pb-[calc(92px+env(safe-area-inset-bottom))]">
+      <div className="min-h-dvh overflow-x-clip bg-[#F1F5F9] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-50 pb-[calc(92px+env(safe-area-inset-bottom))]">
         <Header
           activeTab={activeTab}
           onOpenMenu={() => setIsMenuOpen(true)}
@@ -702,7 +702,7 @@ export default function App() {
         <main
           className={`${
             activeTab === 'faturado' ? 'max-w-[1140px]' : 'max-w-[520px]'
-          } mx-auto px-3 pt-3`}
+          } mx-auto px-2.5 sm:px-3 pt-3`}
         >
           <AnimatePresence mode="wait">
             <motion.div

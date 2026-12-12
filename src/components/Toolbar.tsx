@@ -57,7 +57,7 @@ export function Toolbar({
         )}
       </div>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+      <div className="flex flex-wrap items-center gap-1.5">
         {FILTER_OPTIONS.map(({ key, label }) => {
           const isSelected = activeFilter === key;
           const count = counts[key];
@@ -74,7 +74,8 @@ export function Toolbar({
               tone={tone}
               active={isSelected}
               onClick={() => onFilterChange(key)}
-              className="shrink-0"
+              compact
+              className="min-h-[40px] px-3 text-[12.5px]"
             >
               <span>{label}</span>
               <span

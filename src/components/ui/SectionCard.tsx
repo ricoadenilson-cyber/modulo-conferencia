@@ -35,7 +35,7 @@ export function SectionCard({
             type="button"
             onClick={() => onToggle?.(!isOpen)}
             aria-expanded={isOpen}
-            className="w-full min-h-[52px] px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB]"
+            className="w-full min-h-[52px] px-3 sm:px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB]"
           >
             <span className="flex items-center gap-2 min-w-0">
               {icon && (
@@ -43,7 +43,7 @@ export function SectionCard({
                   {icon}
                 </span>
               )}
-              <span className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-slate-50 truncate">
+              <span className="text-[15.5px] sm:text-[16px] font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-snug break-words">
                 {title}
               </span>
             </span>
@@ -59,14 +59,14 @@ export function SectionCard({
             </span>
           </button>
         ) : (
-          <div className="px-4 pt-3.5 pb-1 flex items-center justify-between gap-2">
+          <div className="px-3 sm:px-4 pt-3.5 pb-1 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               {icon && (
                 <span className="w-8 h-8 rounded-[12px] bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-blue-400 flex items-center justify-center shrink-0">
                   {icon}
                 </span>
               )}
-              <h2 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-slate-50 truncate">
+              <h2 className="text-[15.5px] sm:text-[16px] font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-snug break-words">
                 {title}
               </h2>
             </div>
@@ -84,14 +84,14 @@ export function SectionCard({
               transition={{ duration: 0.2, ease: 'easeOut' }}
               className="overflow-hidden"
             >
-              <div className={`px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-800/80 ${bodyClassName}`}>
+              <div className={`px-3 sm:px-4 pb-3.5 sm:pb-4 pt-2 border-t border-slate-100 dark:border-slate-800/80 ${bodyClassName}`}>
                 {children}
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       ) : (
-        <div className={`p-4 ${title ? 'pt-2.5' : ''} ${bodyClassName}`}>{children}</div>
+        <div className={`p-3 sm:p-4 ${title ? 'pt-2.5' : ''} ${bodyClassName}`}>{children}</div>
       )}
     </section>
   );

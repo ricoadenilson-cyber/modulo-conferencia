@@ -303,7 +303,7 @@ export function ProductCard({
   };
 
   const inputBaseClass =
-    'w-full min-h-[44px] rounded-[12px] border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-900 text-slate-900 dark:text-slate-50 text-[16px] font-bold font-mono-num text-center focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:bg-white dark:focus:bg-slate-900 transition-colors';
+    'w-full min-h-[44px] px-1 rounded-[12px] border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-900 text-slate-900 dark:text-slate-50 text-[15px] sm:text-[16px] font-bold font-mono-num text-center focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:bg-white dark:focus:bg-slate-900 transition-colors';
 
   const handleSelectAll = (e: React.FocusEvent<HTMLInputElement>) => {
     e.currentTarget.select();
@@ -323,7 +323,7 @@ export function ProductCard({
       {/* 4px left status strip */}
       <div className={`w-1 shrink-0 transition-colors ${stripColorClass}`} aria-hidden="true" />
 
-      <div className="flex-1 min-w-0 p-3.5 space-y-3">
+      <div className="flex-1 min-w-0 p-3 sm:p-3.5 space-y-3">
         {/* Organize mode bar */}
         {isOrganizing && (
           <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
@@ -385,7 +385,7 @@ export function ProductCard({
             />
 
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-1.5 flex-wrap">
                 <span className="text-[15px] font-bold font-mono-num text-slate-900 dark:text-slate-50">
                   {product.codigo}
                 </span>
@@ -393,7 +393,7 @@ export function ProductCard({
               </div>
               <p
                 title={product.descricao}
-                className="text-[13px] font-medium text-slate-600 dark:text-slate-300 line-clamp-2 leading-snug mt-0.5"
+                className="text-[13px] font-medium text-slate-600 dark:text-slate-300 leading-snug break-words mt-0.5"
               >
                 {product.descricao}
               </p>
@@ -438,7 +438,7 @@ export function ProductCard({
 
                 <p
                   title={product.descricao}
-                  className="text-[14px] font-medium text-slate-700 dark:text-slate-200 line-clamp-2 leading-snug"
+                  className="text-[14px] font-medium text-slate-700 dark:text-slate-200 leading-snug break-words"
                 >
                   {product.descricao}
                 </p>
@@ -476,22 +476,22 @@ export function ProductCard({
               <>
                 {/* 2. Grade de Estoque alinhada */}
                 <div className="space-y-2 pt-2.5 border-t border-slate-100 dark:border-slate-800/80">
-                  <div className="grid grid-cols-[minmax(88px,1.15fr)_1fr_1fr_68px] gap-1.5 items-center text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <div className="grid grid-cols-[minmax(72px,auto)_minmax(50px,1fr)_minmax(50px,1fr)_minmax(52px,auto)] gap-1.5 items-center text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <div />
                     <div className="text-center">Paletes</div>
                     <div className="text-center">Fardos</div>
-                    <div className="text-right pr-1">= Fardos</div>
+                    <div className="text-right whitespace-nowrap">= Fardos</div>
                   </div>
 
                   {/* Estoque físico */}
-                  <div className="grid grid-cols-[minmax(88px,1.15fr)_1fr_1fr_68px] gap-1.5 items-center">
-                    <div className="min-w-0 pr-1">
-                      <div className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900 dark:text-slate-50 leading-tight">
+                  <div className="grid grid-cols-[minmax(72px,auto)_minmax(50px,1fr)_minmax(50px,1fr)_minmax(52px,auto)] gap-1.5 items-center">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1 text-[12.5px] sm:text-[13px] font-bold text-slate-900 dark:text-slate-50 leading-tight">
                         <Package size={14} className="text-[#2563EB] dark:text-blue-400 shrink-0" />
-                        <span className="truncate">Est. físico</span>
+                        <span className="break-words">Est. físico</span>
                       </div>
                       {item.estoqueFisico.updatedAt && (
-                        <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num leading-tight mt-0.5 pl-5">
+                        <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num leading-tight mt-0.5 pl-4 sm:pl-5">
                           {formatTimeBR(item.estoqueFisico.updatedAt)}
                         </div>
                       )}
@@ -537,20 +537,20 @@ export function ProductCard({
                       className={inputBaseClass}
                     />
 
-                    <div className="text-[14px] font-bold text-right pr-1 text-slate-900 dark:text-slate-50 font-mono-num">
+                    <div className="text-[13px] sm:text-[14px] font-bold text-right text-slate-900 dark:text-slate-50 font-mono-num whitespace-nowrap">
                       {formatNumberBR(totals.estoqueFisicoInicialFardos)}
                     </div>
                   </div>
 
                   {/* Avarias (físico) - laranja escuro */}
-                  <div className="grid grid-cols-[minmax(88px,1.15fr)_1fr_1fr_68px] gap-1.5 items-center">
-                    <div className="min-w-0 pr-1">
-                      <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#C2410C] dark:text-orange-400 leading-tight">
+                  <div className="grid grid-cols-[minmax(72px,auto)_minmax(50px,1fr)_minmax(50px,1fr)_minmax(52px,auto)] gap-1.5 items-center">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1 text-[12.5px] sm:text-[13px] font-bold text-[#C2410C] dark:text-orange-400 leading-tight">
                         <AlertTriangle size={14} className="shrink-0" />
-                        <span className="truncate">Avarias</span>
+                        <span className="break-words">Avarias</span>
                       </div>
                       {item.avariasFisico?.updatedAt && (
-                        <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num leading-tight mt-0.5 pl-5">
+                        <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num leading-tight mt-0.5 pl-4 sm:pl-5">
                           {formatTimeBR(item.avariasFisico.updatedAt)}
                         </div>
                       )}
@@ -602,20 +602,20 @@ export function ProductCard({
                       className={inputBaseClass}
                     />
 
-                    <div className="text-[14px] font-bold text-right pr-1 text-[#C2410C] dark:text-orange-400 font-mono-num">
+                    <div className="text-[13px] sm:text-[14px] font-bold text-right text-[#C2410C] dark:text-orange-400 font-mono-num whitespace-nowrap">
                       {formatNumberBR(totals.avariasFisicoFardos)}
                     </div>
                   </div>
 
                   {/* Estoque SAP */}
-                  <div className="grid grid-cols-[minmax(88px,1.15fr)_1fr_1fr_68px] gap-1.5 items-center">
-                    <div className="min-w-0 pr-1">
-                      <div className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900 dark:text-slate-50 leading-tight">
+                  <div className="grid grid-cols-[minmax(72px,auto)_minmax(50px,1fr)_minmax(50px,1fr)_minmax(52px,auto)] gap-1.5 items-center">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1 text-[12.5px] sm:text-[13px] font-bold text-slate-900 dark:text-slate-50 leading-tight">
                         <Database size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
-                        <span className="truncate">Est. SAP</span>
+                        <span className="break-words">Est. SAP</span>
                       </div>
                       {item.estoqueSap.updatedAt && (
-                        <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num leading-tight mt-0.5 pl-5">
+                        <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num leading-tight mt-0.5 pl-4 sm:pl-5">
                           {formatTimeBR(item.estoqueSap.updatedAt)}
                         </div>
                       )}
@@ -659,20 +659,20 @@ export function ProductCard({
                       className={inputBaseClass}
                     />
 
-                    <div className="text-[14px] font-bold text-right pr-1 text-slate-900 dark:text-slate-50 font-mono-num">
+                    <div className="text-[13px] sm:text-[14px] font-bold text-right text-slate-900 dark:text-slate-50 font-mono-num whitespace-nowrap">
                       {formatNumberBR(totals.estoqueSapFardos)}
                     </div>
                   </div>
 
                   {/* Faturado */}
-                  <div className="grid grid-cols-[minmax(88px,1.15fr)_1fr_1fr_68px] gap-1.5 items-center">
-                    <div className="min-w-0 pr-1">
-                      <div className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900 dark:text-slate-50 leading-tight">
+                  <div className="grid grid-cols-[minmax(72px,auto)_minmax(50px,1fr)_minmax(50px,1fr)_minmax(52px,auto)] gap-1.5 items-center">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1 text-[12.5px] sm:text-[13px] font-bold text-slate-900 dark:text-slate-50 leading-tight">
                         <FileText size={14} className="text-blue-600 dark:text-blue-400 shrink-0" />
-                        <span className="truncate">Faturado</span>
+                        <span className="break-words">Faturado</span>
                       </div>
                       {item.faturado?.updatedAt && (
-                        <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num leading-tight mt-0.5 pl-5">
+                        <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num leading-tight mt-0.5 pl-4 sm:pl-5">
                           {formatTimeBR(item.faturado.updatedAt)}
                         </div>
                       )}
@@ -718,21 +718,21 @@ export function ProductCard({
                       className={inputBaseClass}
                     />
 
-                    <div className="text-[14px] font-bold text-right pr-1 text-slate-900 dark:text-slate-50 font-mono-num">
+                    <div className="text-[13px] sm:text-[14px] font-bold text-right text-slate-900 dark:text-slate-50 font-mono-num whitespace-nowrap">
                       {formatNumberBR(totals.faturadoFardos)}
                     </div>
                   </div>
 
                   {/* Devolução (colapsável) */}
                   {isDevolucaoOpen ? (
-                    <div className="grid grid-cols-[minmax(88px,1.15fr)_1fr_1fr_68px] gap-1.5 items-center">
-                      <div className="min-w-0 pr-1">
-                        <div className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900 dark:text-slate-50 leading-tight">
+                    <div className="grid grid-cols-[minmax(72px,auto)_minmax(50px,1fr)_minmax(50px,1fr)_minmax(52px,auto)] gap-1.5 items-center">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1 text-[12.5px] sm:text-[13px] font-bold text-slate-900 dark:text-slate-50 leading-tight">
                           <RotateCcw size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
-                          <span className="truncate">Devolução</span>
+                          <span className="break-words">Devolução</span>
                         </div>
                         {item.devolucao?.updatedAt && (
-                          <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num leading-tight mt-0.5 pl-5">
+                          <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono-num leading-tight mt-0.5 pl-4 sm:pl-5">
                             {formatTimeBR(item.devolucao.updatedAt)}
                           </div>
                         )}
@@ -782,7 +782,7 @@ export function ProductCard({
                         className={inputBaseClass}
                       />
 
-                      <div className="text-[14px] font-bold text-right pr-1 text-slate-900 dark:text-slate-50 font-mono-num">
+                      <div className="text-[13px] sm:text-[14px] font-bold text-right text-slate-900 dark:text-slate-50 font-mono-num whitespace-nowrap">
                         {formatNumberBR(totals.devolucaoFardos)}
                       </div>
                     </div>
@@ -800,7 +800,7 @@ export function ProductCard({
                   )}
 
                   {/* Controle explícito: somar físico ao Estoque SAP completo */}
-                  <div className="flex items-center justify-between gap-2 pt-1.5">
+                  <div className="flex items-center justify-between gap-2 flex-wrap pt-1.5">
                     <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400">
                       Somar físico ao Estoque SAP?
                     </span>
@@ -883,7 +883,7 @@ export function ProductCard({
                                   tipo,
                                 })
                               }
-                              className={`relative overflow-hidden min-h-[44px] px-1.5 rounded-[12px] border text-[13px] font-bold whitespace-nowrap transition-colors ${
+                              className={`relative overflow-hidden min-h-[44px] px-1 rounded-[12px] border text-[12px] sm:text-[13px] font-bold transition-colors ${
                                 isSelected
                                   ? 'border-transparent text-white shadow-xs'
                                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
@@ -1031,18 +1031,18 @@ export function ProductCard({
                 </div>
 
                 {/* 4. Três pílulas/cards de totais por tipo */}
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                   <motion.div
                     animate={{
                       scale: lastLaunchedType === 'entrada' ? [1, 1.06, 1] : 1,
                     }}
                     transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="rounded-[12px] border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/75 dark:bg-emerald-950/30 px-2 py-2 text-center"
+                    className="rounded-[12px] border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/75 dark:bg-emerald-950/30 px-1.5 sm:px-2 py-2 text-center"
                   >
                     <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                       Entradas
                     </div>
-                    <div className="text-[16px] font-bold font-mono-num text-emerald-700 dark:text-emerald-300 mt-0.5">
+                    <div className="text-[clamp(13px,3.8vw,16px)] font-bold font-mono-num text-emerald-700 dark:text-emerald-300 mt-0.5 break-all leading-tight">
                       {formatNumberBR(totals.entradasFardos)}
                     </div>
                   </motion.div>
@@ -1052,12 +1052,12 @@ export function ProductCard({
                       scale: lastLaunchedType === 'saida' ? [1, 1.06, 1] : 1,
                     }}
                     transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="rounded-[12px] border border-red-200 dark:border-red-900/60 bg-red-50/75 dark:bg-red-950/30 px-2 py-2 text-center"
+                    className="rounded-[12px] border border-red-200 dark:border-red-900/60 bg-red-50/75 dark:bg-red-950/30 px-1.5 sm:px-2 py-2 text-center"
                   >
                     <div className="text-[11px] font-bold uppercase tracking-wider text-red-700 dark:text-red-400">
                       Saídas
                     </div>
-                    <div className="text-[16px] font-bold font-mono-num text-red-700 dark:text-red-300 mt-0.5">
+                    <div className="text-[clamp(13px,3.8vw,16px)] font-bold font-mono-num text-red-700 dark:text-red-300 mt-0.5 break-all leading-tight">
                       {formatNumberBR(totals.saidasFardos)}
                     </div>
                   </motion.div>
@@ -1067,12 +1067,12 @@ export function ProductCard({
                       scale: lastLaunchedType === 'avaria' ? [1, 1.06, 1] : 1,
                     }}
                     transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="rounded-[12px] border border-orange-300/80 dark:border-orange-900/60 bg-orange-50/75 dark:bg-orange-950/30 px-2 py-2 text-center"
+                    className="rounded-[12px] border border-orange-300/80 dark:border-orange-900/60 bg-orange-50/75 dark:bg-orange-950/30 px-1.5 sm:px-2 py-2 text-center"
                   >
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
                       Avarias
                     </div>
-                    <div className="text-[16px] font-bold font-mono-num text-[#C2410C] dark:text-orange-300 mt-0.5">
+                    <div className="text-[clamp(13px,3.8vw,16px)] font-bold font-mono-num text-[#C2410C] dark:text-orange-300 mt-0.5 break-all leading-tight">
                       {formatNumberBR(totals.avariasMovFardos)}
                     </div>
                   </motion.div>
@@ -1080,11 +1080,11 @@ export function ProductCard({
 
                 {/* 5. Total em destaque */}
                 <div className="space-y-1">
-                  <div className="rounded-[12px] bg-slate-100/95 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div className="rounded-[12px] bg-slate-100/95 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 px-3 sm:px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap">
                     <span className="text-[13px] font-bold text-slate-800 dark:text-slate-100">
                       {item.somarAoSap ? 'Total (Físico + SAP)' : 'Físico contado (fardos)'}
                     </span>
-                    <span className="text-[28px] font-bold font-mono-num text-slate-900 dark:text-slate-50 leading-none">
+                    <span className="text-[clamp(22px,6.5vw,28px)] font-bold font-mono-num text-slate-900 dark:text-slate-50 leading-none whitespace-nowrap">
                       {formatNumberBR(totals.totalFardos)}
                     </span>
                   </div>
@@ -1121,7 +1121,7 @@ export function ProductCard({
 
                 {/* 7. Timeline vertical compacta dos movimentos do dia */}
                 <div className="space-y-2 pt-0.5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       <ClipboardList size={13} />
                       <span>Movimentos do dia</span>

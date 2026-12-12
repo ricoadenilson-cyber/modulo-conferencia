@@ -42,7 +42,11 @@ export function FleetCardsGrid({ frota }: { frota: FleetPlan }) {
   if (cardCount === 0 && frota.semVeiculo === 0) return null;
 
   const gridColsClass =
-    cardCount === 1 ? 'grid-cols-1' : cardCount === 2 ? 'grid-cols-2' : 'grid-cols-3';
+    cardCount === 1
+      ? 'grid-cols-1'
+      : cardCount === 2
+        ? 'grid-cols-2'
+        : 'grid-cols-2 min-[380px]:grid-cols-3';
 
   const carretaDetail = hasCarretas ? formatCarretasDetail(frota) : '';
   const trukDetail = hasTruks ? formatTruksDetail(frota) : '';
@@ -97,10 +101,14 @@ export function FleetCardsGrid({ frota }: { frota: FleetPlan }) {
           )}
 
           {hasSobra && (
-            <div className="rounded-[12px] border border-dashed border-amber-400/90 dark:border-amber-600/80 bg-amber-50/80 dark:bg-amber-950/40 px-2 py-2.5 flex flex-col items-center justify-center gap-0.5 font-mono-num">
-              <div className="inline-flex items-center justify-center gap-1 flex-wrap leading-tight">
+            <div
+              className={`rounded-[12px] border border-dashed border-amber-400/90 dark:border-amber-600/80 bg-amber-50/80 dark:bg-amber-950/40 px-1.5 sm:px-2 py-2.5 flex flex-col items-center justify-center gap-0.5 font-mono-num ${
+                cardCount === 3 ? 'col-span-2 min-[380px]:col-span-1' : ''
+              }`}
+            >
+              <div className="inline-flex items-center justify-center gap-1 flex-wrap leading-tight max-w-full">
                 <Package size={15} className="text-amber-600 dark:text-amber-400 shrink-0" />
-                <span className="text-[16px] sm:text-[17px] font-bold text-slate-900 dark:text-slate-50 leading-none">
+                <span className="text-[15px] sm:text-[17px] font-bold text-slate-900 dark:text-slate-50 leading-tight break-words text-center">
                   {sobraValue}
                 </span>
               </div>
@@ -233,13 +241,13 @@ export function ShortfallSummary({
     return (
       <div className="rounded-[12px] border border-amber-300/90 bg-amber-50/75 dark:bg-amber-950/35 dark:border-amber-800/75 p-3 space-y-2.5">
         {/* Linha 1: cabeçalho em duas colunas */}
-        <div className="flex items-start justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 pt-0.5">
+        <div className="flex items-start justify-between gap-2 flex-wrap">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 pt-0.5 min-w-0 leading-snug">
             <ArrowDown size={14} strokeWidth={2.5} className="shrink-0" />
             <span>FALTA P/ COMPLETAR SAP</span>
           </span>
-          <div className="text-right font-mono-num shrink-0">
-            <div className="text-[19px] font-bold text-[#DC2626] dark:text-red-400 leading-none">
+          <div className="text-right font-mono-num shrink-0 ml-auto">
+            <div className="text-[17px] sm:text-[19px] font-bold text-[#DC2626] dark:text-red-400 leading-none">
               −{formatNumberBR(faltaSapFardos)} fd
             </div>
             <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1 leading-none">
@@ -265,13 +273,13 @@ export function ShortfallSummary({
     return (
       <div className="rounded-[12px] border border-amber-300/90 bg-amber-50/75 dark:bg-amber-950/35 dark:border-amber-800/75 p-3 space-y-2.5">
         {/* Linha 1: cabeçalho em duas colunas */}
-        <div className="flex items-start justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 pt-0.5">
+        <div className="flex items-start justify-between gap-2 flex-wrap">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 pt-0.5 min-w-0 leading-snug">
             <ArrowUp size={14} strokeWidth={2.5} className="shrink-0" />
             <span>SOBRA EM RELAÇÃO AO ESTOQUE SAP</span>
           </span>
-          <div className="text-right font-mono-num shrink-0">
-            <div className="text-[19px] font-bold text-amber-800 dark:text-amber-300 leading-none">
+          <div className="text-right font-mono-num shrink-0 ml-auto">
+            <div className="text-[17px] sm:text-[19px] font-bold text-amber-800 dark:text-amber-300 leading-none">
               +{formatNumberBR(excedenteSapFardos)} fd
             </div>
             <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1 leading-none">

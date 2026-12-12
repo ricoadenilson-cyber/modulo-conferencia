@@ -33,7 +33,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
               type="button"
               onClick={() => onTabChange(key)}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative min-h-[52px] px-1 py-1.5 rounded-[14px] flex flex-col items-center justify-center gap-1 transition-colors active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+              className={`relative min-h-[52px] px-0.5 sm:px-1 py-1.5 rounded-[14px] flex flex-col items-center justify-center gap-1 transition-colors active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                 isActive
                   ? 'text-white'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -47,7 +47,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
                 />
               )}
               <Icon size={19} strokeWidth={isActive ? 2.3 : 2} className="relative z-10 shrink-0" />
-              <span className="relative z-10 text-[11px] font-bold leading-none tracking-tight whitespace-nowrap">
+              <span className="relative z-10 text-[11px] font-bold leading-tight text-center tracking-tight">
                 {label}
               </span>
             </button>

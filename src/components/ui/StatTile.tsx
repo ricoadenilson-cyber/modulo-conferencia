@@ -103,8 +103,10 @@ export function StatTile({
       </div>
 
       <div
-        className={`font-mono-num font-bold leading-none tracking-tight ${
-          size === 'hero' ? 'text-[28px] sm:text-[32px]' : 'text-[22px] sm:text-[26px]'
+        className={`font-mono-num font-bold leading-none tracking-tight break-words ${
+          size === 'hero'
+            ? 'text-[clamp(22px,6vw,30px)]'
+            : 'text-[clamp(18px,5vw,24px)]'
         } ${palette.value}`}
       >
         {typeof value === 'number' ? <AnimatedNumber value={value} /> : value}

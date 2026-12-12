@@ -68,7 +68,7 @@ export function Header({
             </div>
             <p
               title="ADENILSON CONFLOG M DIAS BRANCO"
-              className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate leading-tight mt-0.5"
+              className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 leading-snug mt-0.5 break-words"
             >
               ADENILSON CONFLOG M DIAS BRANCO
             </p>
@@ -95,7 +95,7 @@ export function Header({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16 }}
-                className="flex items-center justify-between gap-2 rounded-[12px] bg-[#1E293B]/95 border border-slate-700/70 px-3 py-2 text-[12px] font-mono-num overflow-x-auto no-scrollbar"
+                className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-[12px] bg-[#1E293B]/95 border border-slate-700/70 px-3 py-2 text-[12px] font-mono-num"
               >
                 <div className="flex items-center gap-1.5 whitespace-nowrap shrink-0">
                   <span className="w-2 h-2 rounded-full bg-blue-400" />
@@ -144,7 +144,7 @@ export function Header({
                 transition={{ duration: 0.16 }}
                 className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"
               >
-                <div className="min-w-[116px] flex-1 rounded-[14px] bg-[#1E293B] border border-slate-700/70 px-2.5 py-2 flex items-center gap-2">
+                <div className="min-w-[120px] shrink-0 flex-1 rounded-[14px] bg-[#1E293B] border border-slate-700/70 px-2.5 py-2 flex items-center gap-2">
                   <span className="w-8 h-8 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0">
                     <Package size={15} />
                   </span>
@@ -152,13 +152,13 @@ export function Header({
                     <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 leading-none">
                       Total
                     </div>
-                    <div className="text-[18px] font-bold text-white leading-tight mt-0.5 truncate">
+                    <div className="text-[17px] sm:text-[18px] font-bold text-white leading-tight mt-0.5 whitespace-nowrap">
                       <AnimatedNumber value={totalFardos} />
                     </div>
                   </div>
                 </div>
 
-                <div className="min-w-[116px] flex-1 rounded-[14px] bg-[#1E293B] border border-emerald-500/30 px-2.5 py-2 flex items-center gap-2">
+                <div className="min-w-[120px] shrink-0 flex-1 rounded-[14px] bg-[#1E293B] border border-emerald-500/30 px-2.5 py-2 flex items-center gap-2">
                   <span className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
                     <ArrowDownLeft size={16} />
                   </span>
@@ -166,13 +166,13 @@ export function Header({
                     <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 leading-none">
                       Entradas
                     </div>
-                    <div className="text-[18px] font-bold text-emerald-300 leading-tight mt-0.5 truncate">
+                    <div className="text-[17px] sm:text-[18px] font-bold text-emerald-300 leading-tight mt-0.5 whitespace-nowrap">
                       <AnimatedNumber value={entradasFardos} />
                     </div>
                   </div>
                 </div>
 
-                <div className="min-w-[116px] flex-1 rounded-[14px] bg-[#1E293B] border border-red-500/30 px-2.5 py-2 flex items-center gap-2">
+                <div className="min-w-[120px] shrink-0 flex-1 rounded-[14px] bg-[#1E293B] border border-red-500/30 px-2.5 py-2 flex items-center gap-2">
                   <span className="w-8 h-8 rounded-full bg-red-500/20 text-red-300 flex items-center justify-center shrink-0">
                     <ArrowUpRight size={16} />
                   </span>
@@ -180,13 +180,13 @@ export function Header({
                     <div className="text-[11px] font-bold uppercase tracking-wider text-red-400 leading-none">
                       Saídas
                     </div>
-                    <div className="text-[18px] font-bold text-red-300 leading-tight mt-0.5 truncate">
+                    <div className="text-[17px] sm:text-[18px] font-bold text-red-300 leading-tight mt-0.5 whitespace-nowrap">
                       <AnimatedNumber value={saidasFardos} />
                     </div>
                   </div>
                 </div>
 
-                <div className="min-w-[116px] flex-1 rounded-[14px] bg-[#1E293B] border border-orange-500/30 px-2.5 py-2 flex items-center gap-2">
+                <div className="min-w-[120px] shrink-0 flex-1 rounded-[14px] bg-[#1E293B] border border-orange-500/30 px-2.5 py-2 flex items-center gap-2">
                   <span className="w-8 h-8 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center shrink-0">
                     <AlertTriangle size={15} />
                   </span>
@@ -194,7 +194,7 @@ export function Header({
                     <div className="text-[11px] font-bold uppercase tracking-wider text-orange-400 leading-none">
                       Avarias
                     </div>
-                    <div className="text-[18px] font-bold text-orange-300 leading-tight mt-0.5 truncate">
+                    <div className="text-[17px] sm:text-[18px] font-bold text-orange-300 leading-tight mt-0.5 whitespace-nowrap">
                       <AnimatedNumber value={avariasFardos} />
                     </div>
                   </div>

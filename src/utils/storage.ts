@@ -96,6 +96,16 @@ export function createEmptyItemState(product: FixedProduct): ProductItemState {
       fardos: null,
       updatedAt: null,
     },
+    faturado: {
+      paletes: null,
+      fardos: null,
+      updatedAt: null,
+    },
+    devolucao: {
+      paletes: null,
+      fardos: null,
+      updatedAt: null,
+    },
     movimentos: [],
     lastModifiedAt: null,
   };
@@ -181,6 +191,77 @@ export function loadDailyState(products: FixedProduct[]): Record<string, Product
           updatedAt:
             typeof saved.estoqueSap?.updatedAt === 'number' ? saved.estoqueSap.updatedAt : null,
         },
+        faturado: (() => {
+          const legacySaved = saved as Partial<ProductItemState> & {
+            faturadoFardos?: number | null;
+          };
+          if (legacySaved.faturado && typeof legacySaved.faturado === 'object') {
+            return {
+              paletes:
+                typeof legacySaved.faturado.paletes === 'number' &&
+                legacySaved.faturado.paletes >= 0
+                  ? legacySaved.faturado.paletes
+                  : null,
+              fardos:
+                typeof legacySaved.faturado.fardos === 'number' &&
+                legacySaved.faturado.fardos >= 0
+                  ? legacySaved.faturado.fardos
+                  : null,
+              updatedAt:
+                typeof legacySaved.faturado.updatedAt === 'number'
+                  ? legacySaved.faturado.updatedAt
+                  : null,
+            };
+          }
+          if (typeof legacySaved.faturadoFardos === 'number' && legacySaved.faturadoFardos >= 0) {
+            return {
+              paletes: null,
+              fardos: legacySaved.faturadoFardos,
+              updatedAt:
+                typeof legacySaved.lastModifiedAt === 'number'
+                  ? legacySaved.lastModifiedAt
+                  : null,
+            };
+          }
+          return { paletes: null, fardos: null, updatedAt: null };
+        })(),
+        devolucao: (() => {
+          const legacySaved = saved as Partial<ProductItemState> & {
+            devolucaoFardos?: number | null;
+          };
+          if (legacySaved.devolucao && typeof legacySaved.devolucao === 'object') {
+            return {
+              paletes:
+                typeof legacySaved.devolucao.paletes === 'number' &&
+                legacySaved.devolucao.paletes >= 0
+                  ? legacySaved.devolucao.paletes
+                  : null,
+              fardos:
+                typeof legacySaved.devolucao.fardos === 'number' &&
+                legacySaved.devolucao.fardos >= 0
+                  ? legacySaved.devolucao.fardos
+                  : null,
+              updatedAt:
+                typeof legacySaved.devolucao.updatedAt === 'number'
+                  ? legacySaved.devolucao.updatedAt
+                  : null,
+            };
+          }
+          if (
+            typeof legacySaved.devolucaoFardos === 'number' &&
+            legacySaved.devolucaoFardos >= 0
+          ) {
+            return {
+              paletes: null,
+              fardos: legacySaved.devolucaoFardos,
+              updatedAt:
+                typeof legacySaved.lastModifiedAt === 'number'
+                  ? legacySaved.lastModifiedAt
+                  : null,
+            };
+          }
+          return { paletes: null, fardos: null, updatedAt: null };
+        })(),
         movimentos: Array.isArray(saved.movimentos)
           ? saved.movimentos.filter(
               (m) =>

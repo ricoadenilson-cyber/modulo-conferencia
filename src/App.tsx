@@ -1,10 +1,27 @@
+import {
+  AlertTriangle,
+  ArrowUpDown,
+  Check,
+  CheckCircle2,
+  ClipboardCheck,
+  Copy,
+  Download,
+  Plus,
+  RotateCcw,
+  XCircle,
+} from 'lucide-react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AtualizadoTab } from './components/AtualizadoTab';
+import { BottomNav } from './components/BottomNav';
+import { FaturadoTab } from './components/FaturadoTab';
 import { Header } from './components/Header';
 import { LoadsTab } from './components/LoadsTab';
 import { NewProductModal } from './components/NewProductModal';
 import { ProductCard } from './components/ProductCard';
-import { Toolbar } from './components/Toolbar';
+import { type ConferenceFilter, Toolbar } from './components/Toolbar';
+import { BottomSheet, ConfirmSheet } from './components/ui/BottomSheet';
+import { EmptyState } from './components/ui/EmptyState';
 import type {
   AppTab,
   LoadHistoryEntry,
@@ -15,7 +32,13 @@ import type {
   ProductItemState,
 } from './types/inventory';
 import { buildCopySummary, copyTextToClipboard, exportToExcel } from './utils/export';
-import { computeItemTotals, getTodayKey, parseOptionalInt } from './utils/formatters';
+import {
+  applyMovementToStockEntry,
+  computeItemTotals,
+  getTodayKey,
+  parseOptionalInt,
+  revertMovementFromStockEntry,
+} from './utils/formatters';
 import {
   buildProductsList,
   createEmptyItemState,
@@ -48,6 +71,13 @@ const DEFAULT_DRAFT: MovementDraft = {
   editingId: null,
 };
 
+type ToastType = 'success' | 'warning' | 'error';
+
+interface ToastState {
+  message: string;
+  type: ToastType;
+}
+
 export default function App() {
   const [dateKey, setDateKey] = useState<string>(() => getTodayKey());
   const [activeTab, setActiveTab] = useState<AppTab>('conferencia');
@@ -67,15 +97,20 @@ export default function App() {
   const [history, setHistory] = useState<LoadHistoryEntry[]>(() => loadHistory());
 
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [activeFilter, setActiveFilter] = useState<ConferenceFilter>('todos');
   const [isOrganizing, setIsOrganizing] = useState<boolean>(false);
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isNewProductOpen, setIsNewProductOpen] = useState<boolean>(false);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [confirmResetOpen, setConfirmResetOpen] = useState<boolean>(false);
+  const [expandSignals, setExpandSignals] = useState<Record<string, number>>({});
+
+  const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
+  const showToast = (message: string, type: ToastType = 'warning') => {
+    setToast({ message, type });
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 3500);
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 3200);
   };
 
   useEffect(() => {
@@ -151,14 +186,52 @@ export default function App() {
     return { totalFardos, entradasFardos, saidasFardos, avariasFardos };
   }, [products, items, loadsConfig]);
 
-  const filteredProducts = useMemo(() => {
+  const conferenceSummary = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return products;
-    return products.filter(
-      (p) =>
-        p.codigo.toLowerCase().includes(q) || p.descricao.toLowerCase().includes(q),
-    );
-  }, [products, searchQuery]);
+    const searchMatched = q
+      ? products.filter(
+          (p) =>
+            p.codigo.toLowerCase().includes(q) || p.descricao.toLowerCase().includes(q),
+        )
+      : products;
+
+    let faltaCount = 0;
+    let sobraCount = 0;
+    let conferidosCount = 0;
+    const filtered: typeof products = [];
+
+    for (const p of searchMatched) {
+      const st = items[p.codigo] ?? createEmptyItemState(p);
+      const t = computeItemTotals(st, loadsConfig);
+      const hasComparable = !st.somarAoSap && t.estoqueSapFardos > 0;
+      const isFalta = hasComparable && t.faltaSapFardos > 0;
+      const isSobra = hasComparable && t.excedenteSapFardos > 0;
+      const isConferido = hasComparable && t.faltaSapFardos === 0 && t.excedenteSapFardos === 0;
+
+      if (isFalta) faltaCount += 1;
+      if (isSobra) sobraCount += 1;
+      if (isConferido) conferidosCount += 1;
+
+      if (
+        activeFilter === 'todos' ||
+        (activeFilter === 'falta' && isFalta) ||
+        (activeFilter === 'sobra' && isSobra) ||
+        (activeFilter === 'conferidos' && isConferido)
+      ) {
+        filtered.push(p);
+      }
+    }
+
+    return {
+      filteredProducts: filtered,
+      counts: {
+        todos: searchMatched.length,
+        falta: faltaCount,
+        sobra: sobraCount,
+        conferidos: conferidosCount,
+      },
+    };
+  }, [products, items, loadsConfig, searchQuery, activeFilter]);
 
   const hasPendingDrafts = (): boolean => {
     for (const product of products) {
@@ -168,7 +241,8 @@ export default function App() {
       const fd = parseOptionalInt(d.fardos) ?? 0;
       if (pal > 0 || fd > 0) {
         showToast(
-          `⚠ ${product.codigo} tem valor digitado sem lançar. Toque em Lançar ou limpe o campo.`,
+          `${product.codigo} tem valor digitado sem lançar. Toque em Lançar ou limpe o campo.`,
+          'warning',
         );
         const el = document.getElementById(`card-${product.codigo}`);
         el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -266,6 +340,68 @@ export default function App() {
     });
   };
 
+  const handleUpdateFaturado = (
+    codigo: string,
+    field: 'paletes' | 'fardos' | 'total',
+    value: number | null,
+  ) => {
+    const now = Date.now();
+    setItems((prev) => {
+      const current = prev[codigo];
+      if (!current) return prev;
+      return {
+        ...prev,
+        [codigo]: {
+          ...current,
+          faturado:
+            field === 'total'
+              ? {
+                  paletes: null,
+                  fardos: value,
+                  updatedAt: now,
+                }
+              : {
+                  ...current.faturado,
+                  [field]: value,
+                  updatedAt: now,
+                },
+          lastModifiedAt: now,
+        },
+      };
+    });
+  };
+
+  const handleUpdateDevolucao = (
+    codigo: string,
+    field: 'paletes' | 'fardos' | 'total',
+    value: number | null,
+  ) => {
+    const now = Date.now();
+    setItems((prev) => {
+      const current = prev[codigo];
+      if (!current) return prev;
+      return {
+        ...prev,
+        [codigo]: {
+          ...current,
+          devolucao:
+            field === 'total'
+              ? {
+                  paletes: null,
+                  fardos: value,
+                  updatedAt: now,
+                }
+              : {
+                  ...current.devolucao,
+                  [field]: value,
+                  updatedAt: now,
+                },
+          lastModifiedAt: now,
+        },
+      };
+    });
+  };
+
   const handleToggleSomarAoSap = (codigo: string, value: boolean) => {
     setItems((prev) => {
       const current = prev[codigo];
@@ -304,10 +440,20 @@ export default function App() {
     setItems((prev) => {
       const current = prev[codigo];
       if (!current) return prev;
+      const fpp = current.fardosPorPalete ?? 0;
+      const applied = applyMovementToStockEntry(
+        current.estoqueFisico,
+        tipo,
+        paletes,
+        fardos,
+        fpp,
+        now,
+      );
       return {
         ...prev,
         [codigo]: {
           ...current,
+          estoqueFisico: applied.nextEntry,
           movimentos: [
             ...current.movimentos,
             {
@@ -316,6 +462,9 @@ export default function App() {
               paletes,
               fardos,
               timestamp: now,
+              appliedToFisico: applied.appliedToFisico,
+              fisicoDeltaPaletes: applied.deltaPaletes,
+              fisicoDeltaFardos: applied.deltaFardos,
             },
           ],
           lastModifiedAt: now,
@@ -335,12 +484,37 @@ export default function App() {
     setItems((prev) => {
       const current = prev[codigo];
       if (!current) return prev;
+      const existingMov = current.movimentos.find((m) => m.id === movementId);
+      const fpp = current.fardosPorPalete ?? 0;
+      const revertedEntry = existingMov
+        ? revertMovementFromStockEntry(current.estoqueFisico, existingMov, fpp, now)
+        : current.estoqueFisico;
+      const applied = applyMovementToStockEntry(
+        revertedEntry,
+        tipo,
+        paletes,
+        fardos,
+        fpp,
+        now,
+      );
       return {
         ...prev,
         [codigo]: {
           ...current,
+          estoqueFisico: applied.nextEntry,
           movimentos: current.movimentos.map((m) =>
-            m.id === movementId ? { ...m, tipo, paletes, fardos, timestamp: now } : m,
+            m.id === movementId
+              ? {
+                  ...m,
+                  tipo,
+                  paletes,
+                  fardos,
+                  timestamp: now,
+                  appliedToFisico: applied.appliedToFisico,
+                  fisicoDeltaPaletes: applied.deltaPaletes,
+                  fisicoDeltaFardos: applied.deltaFardos,
+                }
+              : m,
           ),
           lastModifiedAt: now,
         },
@@ -353,15 +527,22 @@ export default function App() {
     setItems((prev) => {
       const current = prev[codigo];
       if (!current) return prev;
+      const targetMov = current.movimentos.find((m) => m.id === movementId);
+      const fpp = current.fardosPorPalete ?? 0;
+      const nextEstoqueFisico = targetMov
+        ? revertMovementFromStockEntry(current.estoqueFisico, targetMov, fpp, now)
+        : current.estoqueFisico;
       return {
         ...prev,
         [codigo]: {
           ...current,
+          estoqueFisico: nextEstoqueFisico,
           movimentos: current.movimentos.filter((m) => m.id !== movementId),
           lastModifiedAt: now,
         },
       };
     });
+    showToast('Movimento excluído e estoque atualizado.', 'success');
   };
 
   const handleSavePhoto = (codigo: string, dataUrl: string) => {
@@ -401,12 +582,16 @@ export default function App() {
       }),
     }));
     setSearchQuery('');
+    setActiveFilter('todos');
+    setActiveTab('conferencia');
+    setExpandSignals((prev) => ({ ...prev, [codigo]: (prev[codigo] ?? 0) + 1 }));
+    showToast(`Produto ${codigo} cadastrado.`, 'success');
     window.setTimeout(() => {
       document.getElementById(`card-${codigo}`)?.scrollIntoView({
         behavior: 'smooth',
         block: 'center',
       });
-    }, 60);
+    }, 100);
   };
 
   const handleRemoveProduct = (codigo: string) => {
@@ -432,6 +617,7 @@ export default function App() {
       delete next[codigo];
       return next;
     });
+    showToast(`Produto ${codigo} removido.`, 'success');
   };
 
   const handleMoveProduct = (codigo: string, direction: -1 | 1) => {
@@ -457,24 +643,38 @@ export default function App() {
     saveDailyState(fresh);
     setDrafts({});
     setSearchQuery('');
+    setActiveFilter('todos');
     setLoadsConfig((prev) => ({
       ...prev,
       lines: DEFAULT_LOADS_CONFIG.lines,
       dif: DEFAULT_LOADS_CONFIG.dif,
       cmp: DEFAULT_LOADS_CONFIG.cmp,
     }));
+    showToast('Contagem zerada com sucesso.', 'success');
   };
 
   const handleCopy = async (): Promise<boolean> => {
     if (hasPendingDrafts()) return false;
     const summary = buildCopySummary(products, items, loadsConfig);
-    return copyTextToClipboard(summary);
+    const ok = await copyTextToClipboard(summary);
+    if (ok) {
+      showToast('Resumo copiado para a área de transferência.', 'success');
+    } else {
+      showToast('Não foi possível copiar o resumo.', 'error');
+    }
+    return ok;
   };
 
   const handleDownload = async (): Promise<boolean> => {
     if (hasPendingDrafts()) return false;
-    await exportToExcel(products, items, loadsConfig);
-    return true;
+    try {
+      await exportToExcel(products, items, loadsConfig);
+      showToast('Planilha Excel gerada.', 'success');
+      return true;
+    } catch {
+      showToast('Erro ao gerar planilha Excel.', 'error');
+      return false;
+    }
   };
 
   const handleSaveHistory = (tipo: string, texto: string) => {
@@ -488,125 +688,348 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F1F5F9] dark:bg-[#0B1120] text-slate-900 dark:text-slate-50 pb-[max(28px,env(safe-area-inset-bottom))]">
-      <Header
-        activeTab={activeTab}
-        onTabChange={(tab) => {
-          setActiveTab(tab);
-          window.scrollTo({ top: 0 });
-        }}
-        totalFardos={grandTotals.totalFardos}
-        entradasFardos={grandTotals.entradasFardos}
-        saidasFardos={grandTotals.saidasFardos}
-        avariasFardos={grandTotals.avariasFardos}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-dvh bg-[#F1F5F9] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-50 pb-[calc(92px+env(safe-area-inset-bottom))]">
+        <Header
+          activeTab={activeTab}
+          onOpenMenu={() => setIsMenuOpen(true)}
+          totalFardos={grandTotals.totalFardos}
+          entradasFardos={grandTotals.entradasFardos}
+          saidasFardos={grandTotals.saidasFardos}
+          avariasFardos={grandTotals.avariasFardos}
+        />
 
-      <main className="max-w-[520px] mx-auto px-2.5 sm:px-3 pt-3 space-y-3">
-        {activeTab === 'conferencia' ? (
-          <>
-            <Toolbar
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-              onCopy={handleCopy}
-              onDownload={handleDownload}
-              onResetAll={handleResetAll}
-              onOpenNewProduct={() => setIsNewProductOpen(true)}
-              isOrganizing={isOrganizing}
-              onToggleOrganize={() => setIsOrganizing((v) => !v)}
-            />
-
-            {filteredProducts.length === 0 ? (
-              <div className="bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl py-10 px-4 text-center text-[14px] font-medium text-slate-500 dark:text-slate-400 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-                Nenhum item encontrado
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {filteredProducts.map((product, index) => {
-                  const item = items[product.codigo] ?? createEmptyItemState(product);
-                  return (
-                    <ProductCard
-                      key={product.codigo}
-                      product={product}
-                      item={item}
-                      draft={drafts[product.codigo] ?? DEFAULT_DRAFT}
-                      loadsConfig={loadsConfig}
-                      photoUrl={photos[product.codigo]}
-                      isOrganizing={isOrganizing}
-                      isFirst={index === 0}
-                      isLast={index === filteredProducts.length - 1}
-                      onMoveUp={(code) => handleMoveProduct(code, -1)}
-                      onMoveDown={(code) => handleMoveProduct(code, 1)}
-                      onRemoveProduct={handleRemoveProduct}
-                      onUpdateFardosPorPalete={handleUpdateFardosPorPalete}
-                      onUpdateEstoqueFisico={handleUpdateEstoqueFisico}
-                      onUpdateAvariasFisico={handleUpdateAvariasFisico}
-                      onUpdateEstoqueSap={handleUpdateEstoqueSap}
-                      onToggleSomarAoSap={handleToggleSomarAoSap}
-                      onDraftChange={handleDraftChange}
-                      onAddMovement={handleAddMovement}
-                      onUpdateMovement={handleUpdateMovement}
-                      onDeleteMovement={handleDeleteMovement}
-                      onSavePhoto={handleSavePhoto}
-                      onRemovePhoto={handleRemovePhoto}
-                    />
-                  );
-                })}
-              </div>
-            )}
-          </>
-        ) : activeTab === 'atualizado' ? (
-          <AtualizadoTab
-            products={products}
-            items={items}
-            loadsConfig={loadsConfig}
-            photos={photos}
-            onGoToProduct={(codigo) => {
-              setSearchQuery('');
-              setActiveTab('conferencia');
-              window.setTimeout(() => {
-                document.getElementById(`card-${codigo}`)?.scrollIntoView({
-                  behavior: 'smooth',
-                  block: 'center',
-                });
-              }, 80);
-            }}
-          />
-        ) : (
-          <LoadsTab
-            products={products}
-            items={items}
-            loadsConfig={loadsConfig}
-            history={history}
-            onChangeLoadsConfig={setLoadsConfig}
-            onUpdateEstoqueFisico={handleUpdateEstoqueFisico}
-            onUpdateAvariasFisico={handleUpdateAvariasFisico}
-            onUpdateEstoqueSap={handleUpdateEstoqueSap}
-            onToggleSomarAoSap={handleToggleSomarAoSap}
-            onToggleAllSomarAoSap={handleToggleAllSomarAoSap}
-            onSaveHistory={handleSaveHistory}
-            onDeleteHistoryItem={(id) =>
-              setHistory((prev) => prev.filter((entry) => entry.id !== id))
-            }
-            onClearHistory={() => setHistory([])}
-          />
-        )}
-      </main>
-
-      <NewProductModal
-        isOpen={isNewProductOpen}
-        existingCodes={products.map((p) => p.codigo)}
-        onClose={() => setIsNewProductOpen(false)}
-        onAddProduct={handleAddProduct}
-      />
-
-      {toastMessage && (
-        <div
-          role="status"
-          className="fixed left-1/2 -translate-x-1/2 bottom-[max(20px,env(safe-area-inset-bottom))] z-50 bg-[#0F172A] border border-slate-700 text-white text-[13px] font-medium px-4 py-2.5 rounded-xl shadow-2xl max-w-[90%] text-center"
+        <main
+          className={`${
+            activeTab === 'faturado' ? 'max-w-[1140px]' : 'max-w-[520px]'
+          } mx-auto px-3 pt-3`}
         >
-          {toastMessage}
-        </div>
-      )}
-    </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+              className="space-y-3"
+            >
+              {activeTab === 'conferencia' ? (
+                <>
+                  <Toolbar
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                    activeFilter={activeFilter}
+                    onFilterChange={setActiveFilter}
+                    counts={conferenceSummary.counts}
+                  />
+
+                  {isOrganizing && (
+                    <div className="rounded-[14px] bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300/80 dark:border-emerald-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                      <span className="text-[13px] font-bold text-emerald-800 dark:text-emerald-300">
+                        Modo organizar ativo
+                      </span>
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.96 }}
+                        onClick={() => setIsOrganizing(false)}
+                        className="min-h-[38px] px-3.5 rounded-[10px] bg-emerald-600 text-white text-[13px] font-bold inline-flex items-center gap-1.5"
+                      >
+                        <Check size={15} />
+                        <span>Concluir</span>
+                      </motion.button>
+                    </div>
+                  )}
+
+                  {conferenceSummary.filteredProducts.length === 0 ? (
+                    <EmptyState
+                      icon={<ClipboardCheck size={28} />}
+                      title="Nenhum item encontrado"
+                      description={
+                        searchQuery.trim() || activeFilter !== 'todos'
+                          ? 'Nenhum produto corresponde à busca ou ao filtro selecionado.'
+                          : 'Adicione um produto pelo menu superior para começar.'
+                      }
+                      action={
+                        (searchQuery.trim() !== '' || activeFilter !== 'todos') && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSearchQuery('');
+                              setActiveFilter('todos');
+                            }}
+                            className="min-h-[44px] px-4 rounded-[12px] bg-[#2563EB] text-white text-[13px] font-bold"
+                          >
+                            Limpar filtros
+                          </button>
+                        )
+                      }
+                    />
+                  ) : (
+                    <div className="space-y-3">
+                      {conferenceSummary.filteredProducts.map((product, index) => {
+                        const item = items[product.codigo] ?? createEmptyItemState(product);
+                        return (
+                          <ProductCard
+                            key={product.codigo}
+                            product={product}
+                            item={item}
+                            draft={drafts[product.codigo] ?? DEFAULT_DRAFT}
+                            loadsConfig={loadsConfig}
+                            photoUrl={photos[product.codigo]}
+                            isOrganizing={isOrganizing}
+                            isFirst={index === 0}
+                            isLast={index === conferenceSummary.filteredProducts.length - 1}
+                            forceExpandSignal={expandSignals[product.codigo]}
+                            onMoveUp={(code) => handleMoveProduct(code, -1)}
+                            onMoveDown={(code) => handleMoveProduct(code, 1)}
+                            onRemoveProduct={handleRemoveProduct}
+                            onUpdateFardosPorPalete={handleUpdateFardosPorPalete}
+                            onUpdateEstoqueFisico={handleUpdateEstoqueFisico}
+                            onUpdateAvariasFisico={handleUpdateAvariasFisico}
+                            onUpdateEstoqueSap={handleUpdateEstoqueSap}
+                            onUpdateFaturado={handleUpdateFaturado}
+                            onUpdateDevolucao={handleUpdateDevolucao}
+                            onToggleSomarAoSap={handleToggleSomarAoSap}
+                            onDraftChange={handleDraftChange}
+                            onAddMovement={handleAddMovement}
+                            onUpdateMovement={handleUpdateMovement}
+                            onDeleteMovement={handleDeleteMovement}
+                            onSavePhoto={handleSavePhoto}
+                            onRemovePhoto={handleRemovePhoto}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
+                </>
+              ) : activeTab === 'atualizado' ? (
+                <AtualizadoTab
+                  products={products}
+                  items={items}
+                  loadsConfig={loadsConfig}
+                  photos={photos}
+                  onGoToProduct={(codigo) => {
+                    setSearchQuery('');
+                    setActiveFilter('todos');
+                    setExpandSignals((prev) => ({
+                      ...prev,
+                      [codigo]: (prev[codigo] ?? 0) + 1,
+                    }));
+                    setActiveTab('conferencia');
+                    window.setTimeout(() => {
+                      document.getElementById(`card-${codigo}`)?.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center',
+                      });
+                    }, 120);
+                  }}
+                />
+              ) : activeTab === 'cargas' ? (
+                <LoadsTab
+                  products={products}
+                  items={items}
+                  loadsConfig={loadsConfig}
+                  history={history}
+                  onChangeLoadsConfig={setLoadsConfig}
+                  onUpdateEstoqueFisico={handleUpdateEstoqueFisico}
+                  onUpdateAvariasFisico={handleUpdateAvariasFisico}
+                  onUpdateEstoqueSap={handleUpdateEstoqueSap}
+                  onToggleSomarAoSap={handleToggleSomarAoSap}
+                  onToggleAllSomarAoSap={handleToggleAllSomarAoSap}
+                  onSaveHistory={handleSaveHistory}
+                  onDeleteHistoryItem={(id) =>
+                    setHistory((prev) => prev.filter((entry) => entry.id !== id))
+                  }
+                  onClearHistory={() => setHistory([])}
+                />
+              ) : (
+                <FaturadoTab
+                  products={products}
+                  items={items}
+                  loadsConfig={loadsConfig}
+                  onUpdateFaturado={handleUpdateFaturado}
+                  onUpdateDevolucao={handleUpdateDevolucao}
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+
+        <BottomNav
+          activeTab={activeTab}
+          onTabChange={(tab) => {
+            setActiveTab(tab);
+            window.scrollTo({ top: 0 });
+          }}
+        />
+
+        {/* Overflow Menu BottomSheet (⋯) */}
+        <BottomSheet
+          isOpen={isMenuOpen}
+          onClose={() => setIsMenuOpen(false)}
+          title="Ações da conferência"
+          subtitle="Exportar, organizar ou reiniciar os lançamentos"
+        >
+          <div className="space-y-2 py-1">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.98 }}
+              onClick={async () => {
+                setIsMenuOpen(false);
+                await handleCopy();
+              }}
+              className="w-full min-h-[52px] px-4 rounded-[14px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 text-left transition-colors"
+            >
+              <span className="w-9 h-9 rounded-[10px] bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0">
+                <Copy size={17} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-[14px] font-bold text-slate-900 dark:text-slate-50">
+                  Copiar resumo
+                </div>
+                <div className="text-[12px] text-slate-500 dark:text-slate-400">
+                  Copia texto formatado para WhatsApp
+                </div>
+              </div>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.98 }}
+              onClick={async () => {
+                setIsMenuOpen(false);
+                await handleDownload();
+              }}
+              className="w-full min-h-[52px] px-4 rounded-[14px] border border-blue-200 dark:border-blue-900/60 bg-blue-50/75 dark:bg-blue-950/35 hover:bg-blue-100/70 dark:hover:bg-blue-950/55 flex items-center gap-3 text-left transition-colors"
+            >
+              <span className="w-9 h-9 rounded-[10px] bg-[#2563EB] text-white flex items-center justify-center shrink-0">
+                <Download size={17} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-[14px] font-bold text-slate-900 dark:text-slate-50">
+                  Baixar Excel
+                </div>
+                <div className="text-[12px] text-slate-500 dark:text-slate-400">
+                  Exporta conferência completa em .xlsx
+                </div>
+              </div>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.98 }}
+              onClick={() => {
+                setIsMenuOpen(false);
+                setActiveTab('conferencia');
+                setIsOrganizing((v) => !v);
+              }}
+              className="w-full min-h-[52px] px-4 rounded-[14px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 text-left transition-colors"
+            >
+              <span className="w-9 h-9 rounded-[10px] bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0">
+                <ArrowUpDown size={17} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-[14px] font-bold text-slate-900 dark:text-slate-50">
+                  {isOrganizing ? 'Concluir organização' : 'Organizar produtos'}
+                </div>
+                <div className="text-[12px] text-slate-500 dark:text-slate-400">
+                  Reordenar ou remover produtos da lista
+                </div>
+              </div>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.98 }}
+              onClick={() => {
+                setIsMenuOpen(false);
+                setIsNewProductOpen(true);
+              }}
+              className="w-full min-h-[52px] px-4 rounded-[14px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 text-left transition-colors"
+            >
+              <span className="w-9 h-9 rounded-[10px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                <Plus size={18} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-[14px] font-bold text-slate-900 dark:text-slate-50">
+                  Novo produto
+                </div>
+                <div className="text-[12px] text-slate-500 dark:text-slate-400">
+                  Adicionar item personalizado ao catálogo
+                </div>
+              </div>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.98 }}
+              onClick={() => {
+                setIsMenuOpen(false);
+                setConfirmResetOpen(true);
+              }}
+              className="w-full min-h-[52px] px-4 rounded-[14px] border border-red-200 dark:border-red-900/60 bg-red-50/75 dark:bg-red-950/30 hover:bg-red-100/70 dark:hover:bg-red-950/50 flex items-center gap-3 text-left transition-colors"
+            >
+              <span className="w-9 h-9 rounded-[10px] bg-red-600 text-white flex items-center justify-center shrink-0">
+                <RotateCcw size={17} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-[14px] font-bold text-red-700 dark:text-red-300">
+                  Zerar tudo
+                </div>
+                <div className="text-[12px] text-red-600/85 dark:text-red-400/85">
+                  Limpa todas as contagens e movimentos do dia
+                </div>
+              </div>
+            </motion.button>
+          </div>
+        </BottomSheet>
+
+        {/* BottomSheet de confirmação para Zerar tudo */}
+        <ConfirmSheet
+          isOpen={confirmResetOpen}
+          onClose={() => setConfirmResetOpen(false)}
+          onConfirm={handleResetAll}
+          title="Zerar toda a conferência?"
+          description="Todos os valores digitados hoje (físico, avarias, SAP, faturado, devolução e movimentos) serão apagados."
+          confirmLabel="Zerar tudo"
+        />
+
+        <NewProductModal
+          isOpen={isNewProductOpen}
+          existingCodes={products.map((p) => p.codigo)}
+          onClose={() => setIsNewProductOpen(false)}
+          onAddProduct={handleAddProduct}
+        />
+
+        {/* Top-positioned Toast (nunca colide com o BottomNav) */}
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              role="status"
+              initial={{ opacity: 0, y: -18, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -14, scale: 0.96 }}
+              transition={{ duration: 0.18 }}
+              className={`fixed left-1/2 -translate-x-1/2 top-[max(12px,env(safe-area-inset-top))] z-50 w-[min(92vw,460px)] rounded-[14px] border px-3.5 py-3 shadow-[var(--shadow-elevated)] flex items-center gap-2.5 text-[13px] font-semibold ${
+                toast.type === 'success'
+                  ? 'bg-emerald-950/95 border-emerald-700 text-emerald-50'
+                  : toast.type === 'error'
+                    ? 'bg-red-950/95 border-red-700 text-red-50'
+                    : 'bg-[#0F172A]/95 border-amber-500/70 text-amber-50'
+              }`}
+            >
+              {toast.type === 'success' ? (
+                <CheckCircle2 size={18} className="text-emerald-400 shrink-0" />
+              ) : toast.type === 'error' ? (
+                <XCircle size={18} className="text-red-400 shrink-0" />
+              ) : (
+                <AlertTriangle size={18} className="text-amber-400 shrink-0" />
+              )}
+              <span className="flex-1 leading-snug">{toast.message}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 }

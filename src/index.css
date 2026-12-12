@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #0B1120;
+  --color-navy-900: #0F172A;
+  --color-navy-800: #1E293B;
+  --color-surface-light: #F1F5F9;
+  --color-surface-card: #FFFFFF;
+  --color-surface-dark: #111827;
+
+  --color-action-600: #2563EB;
+  --color-action-700: #1D4ED8;
+
+  --color-ok-600: #059669;
+  --color-out-600: #DC2626;
+  --color-warn-600: #D97706;
+  --color-avaria-700: #C2410C;
+
+  --radius-card-sm: 12px;
+  --radius-card-md: 16px;
+  --radius-card-lg: 20px;
+
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-elevated: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-sheet: 0 -10px 32px rgba(15, 23, 42, 0.22);
+}
+
 @layer base {
   :root {
     color-scheme: light dark;
@@ -7,10 +35,9 @@
 
   html,
   body {
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      sans-serif;
-    background-color: #f1f5f9;
-    color: #0f172a;
+    font-family: var(--font-sans);
+    background-color: #F1F5F9;
+    color: #0F172A;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
@@ -20,8 +47,8 @@
   @media (prefers-color-scheme: dark) {
     html,
     body {
-      background-color: #0b1120;
-      color: #f1f5f9;
+      background-color: #0B1120;
+      color: #F8FAFC;
     }
   }
 
@@ -39,6 +66,15 @@
 }
 
 .font-mono-num {
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

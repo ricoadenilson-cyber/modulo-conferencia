@@ -1,5 +1,8 @@
+import { Plus } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { sanitizeIntegerInput } from '../utils/formatters';
+import { BottomSheet } from './ui/BottomSheet';
 
 interface NewProductModalProps {
   isOpen: boolean;
@@ -26,11 +29,9 @@ export function NewProductModal({
       setDescricao('');
       setFardosPorPalete('');
       setError('');
-      window.setTimeout(() => codeInputRef.current?.focus(), 30);
+      window.setTimeout(() => codeInputRef.current?.focus(), 120);
     }
   }, [isOpen]);
-
-  if (!isOpen) return null;
 
   const handleSubmit = () => {
     const cleanCode = codigo.trim();
@@ -57,22 +58,37 @@ export function NewProductModal({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Novo produto"
-      onClick={onClose}
-      className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+    <BottomSheet
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Novo produto"
+      subtitle="Adicione um item ao catálogo desta conferência"
+      footer={
+        <div className="grid grid-cols-2 gap-2.5">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.97 }}
+            onClick={onClose}
+            className="min-h-[48px] rounded-[12px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[14px] font-semibold transition-colors"
+          >
+            Cancelar
+          </motion.button>
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.97 }}
+            onClick={handleSubmit}
+            className="min-h-[48px] rounded-[12px] bg-[#2563EB] hover:bg-blue-700 text-white text-[14px] font-bold flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+          >
+            <Plus size={18} />
+            <span>Cadastrar</span>
+          </motion.button>
+        </div>
+      }
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[420px] bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 shadow-2xl"
-      >
-        <h2 className="text-[17px] font-bold tracking-tight">Novo produto</h2>
-
-        <label className="block space-y-1">
-          <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            Código
+      <div className="space-y-3.5 py-1">
+        <label className="block space-y-1.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Código do produto
           </span>
           <input
             ref={codeInputRef}
@@ -81,12 +97,12 @@ export function NewProductModal({
             value={codigo}
             onChange={(e) => setCodigo(e.target.value)}
             placeholder="Ex.: 59160"
-            className="w-full h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[16px] text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full min-h-[48px] px-3.5 rounded-[12px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[16px] font-mono-num font-semibold text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:bg-white dark:focus:bg-slate-900"
           />
         </label>
 
-        <label className="block space-y-1">
-          <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <label className="block space-y-1.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Descrição
           </span>
           <input
@@ -95,12 +111,12 @@ export function NewProductModal({
             value={descricao}
             onChange={(e) => setDescricao(e.target.value)}
             placeholder="Ex.: FT FINNA ESPECIAL 5KG"
-            className="w-full h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[16px] text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full min-h-[48px] px-3.5 rounded-[12px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[16px] font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:bg-white dark:focus:bg-slate-900"
           />
         </label>
 
-        <label className="block space-y-1">
-          <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <label className="block space-y-1.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Fardos por palete
           </span>
           <input
@@ -108,33 +124,19 @@ export function NewProductModal({
             inputMode="numeric"
             min={1}
             value={fardosPorPalete}
+            onFocus={(e) => e.currentTarget.select()}
             onChange={(e) => setFardosPorPalete(sanitizeIntegerInput(e.target.value))}
             placeholder="Ex.: 42"
-            className="w-full h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[16px] text-center font-semibold text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full min-h-[48px] px-3.5 rounded-[12px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[16px] font-mono-num text-center font-bold text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:bg-white dark:focus:bg-slate-900"
           />
         </label>
 
         {error !== '' && (
-          <div className="text-[12px] font-medium text-red-600 dark:text-red-400">{error}</div>
+          <div className="rounded-[12px] bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 px-3 py-2 text-[13px] font-semibold text-red-700 dark:text-red-300">
+            {error}
+          </div>
         )}
-
-        <div className="grid grid-cols-2 gap-2 pt-1">
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[14px] font-semibold transition-colors"
-          >
-            Cancelar
-          </button>
-          <button
-            type="button"
-            onClick={handleSubmit}
-            className="min-h-[44px] rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-[14px] font-semibold transition-colors shadow-xs"
-          >
-            Cadastrar
-          </button>
-        </div>
       </div>
-    </div>
+    </BottomSheet>
   );
 }

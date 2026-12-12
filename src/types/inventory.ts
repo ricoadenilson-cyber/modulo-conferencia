@@ -1,6 +1,6 @@
 export type MovementType = 'entrada' | 'saida' | 'avaria';
 
-export type AppTab = 'conferencia' | 'atualizado' | 'cargas';
+export type AppTab = 'conferencia' | 'atualizado' | 'cargas' | 'faturado';
 
 export type AutoLoadBase = 'falta_sap' | 'sap' | 'tot' | 'cnt';
 
@@ -29,6 +29,9 @@ export interface Movement {
   paletes: number;
   fardos: number;
   timestamp: number;
+  appliedToFisico?: boolean;
+  fisicoDeltaPaletes?: number;
+  fisicoDeltaFardos?: number;
 }
 
 export interface StockEntry {
@@ -44,6 +47,8 @@ export interface ProductItemState {
   estoqueFisico: StockEntry;
   avariasFisico: StockEntry;
   estoqueSap: StockEntry;
+  faturado: StockEntry;
+  devolucao: StockEntry;
   movimentos: Movement[];
   lastModifiedAt: number | null;
 }
@@ -64,6 +69,16 @@ export interface FleetVehicleAllocation {
   tipo: 'Carreta' | 'TRUK';
   capacidade: number;
   carga: number;
+  fardosSoltos: number;
+  totalFardos: number;
+  looseLabel?: string;
+}
+
+export interface FleetLeftoverItem {
+  nome?: string;
+  paletes: number;
+  fardosSoltos: number;
+  totalFardos: number;
 }
 
 export interface FleetPlan {
@@ -71,8 +86,14 @@ export interface FleetPlan {
   truks: number;
   capacidadeTotal: number;
   utilizada: number;
+  utilizadaFardos: number;
+  sobraPaletes: number;
+  sobraFardosSoltos: number;
+  sobraTotalFardos: number;
+  sobraPorProduto?: FleetLeftoverItem[];
   restante: number;
   semVeiculo: number;
+  semVeiculoFardos: number;
   veiculos: FleetVehicleAllocation[];
   carretaCap: number;
   trukCap: number;
@@ -91,6 +112,8 @@ export interface ItemTotals {
   fardosPorPalete: number;
   estoqueFisicoInicialFardos: number;
   estoqueSapFardos: number;
+  faturadoFardos: number;
+  devolucaoFardos: number;
   entradasFardos: number;
   saidasFardos: number;
   avariasFisicoFardos: number;
